@@ -392,6 +392,19 @@ footer{border-top:1px solid var(--line)}
 .trio em.lnk{color:var(--dim)}
 @media(max-width:640px){.trio{grid-template-columns:1fr}.trio li{border-left:0;border-top:1px solid var(--line);flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 10px}.trio li:first-child{border-top:0}.trio span{flex-basis:100%;order:3}}
 @media(max-height:560px){.trio span{display:none}.trio li{padding:6px 8px}}
+.about{grid-template-columns:minmax(140px,.75fr) 1.4fr 1fr;align-items:start}
+.me{position:relative;margin:0;border:1px solid var(--line);background:#000;overflow:hidden}
+.me{aspect-ratio:4/5;container-type:size}
+.me .sky{position:absolute;inset:-4% 0;background:url(assets/images/robin-clouds.jpg) 0 0/auto 100% repeat-x;filter:contrast(1.08) saturate(.9);animation:sky 9s linear infinite}
+@keyframes sky{to{background-position-x:calc(108cqh * 1200 / 850)}}
+.me img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:contrast(1.08) saturate(.9) drop-shadow(0 14px 10px rgba(0,0,0,.25));animation:fly 3.2s ease-in-out infinite}
+@keyframes fly{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3%) rotate(-.6deg)}}
+@media (prefers-reduced-motion:reduce){.me .sky,.me img{animation:none}}
+.me::after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(0,0,0,.22) 0 1px,transparent 1px 3px);mix-blend-mode:multiply}
+.me figcaption{position:absolute;left:0;right:0;bottom:0;z-index:1;padding:6px 8px;font-size:10px;letter-spacing:.14em;color:var(--paper);background:linear-gradient(transparent,rgba(0,0,0,.75))}
+.me figcaption span{color:var(--rec)}
+@media(max-width:820px){.about{grid-template-columns:minmax(110px,.6fr) 1.4fr}.about .facts{grid-column:1/-1}}
+@media(max-height:560px){.me{aspect-ratio:1}}
 /* ---------- reduced motion: opacity only, no loops ---------- */
 @media (prefers-reduced-motion: reduce){
   .glass.grain,.hero .trk,.mq div,.chain .wire i,.pwr::after,.logo i,.snd .eq span{animation:none}
@@ -469,7 +482,7 @@ footer{border-top:1px solid var(--line)}
 <!-- AWARDS -->
 <section class="aw" aria-label="Awards and recognition">
   <article data-rv style="--d:0"><span class="st">Grand Prize</span><h3>CapCut × SXSW</h3><p>Creator Challenge<br><b>“Ready! Set! Death!”</b></p></article>
-  <article data-rv style="--d:1"><span class="st">Winner</span><h3>Leyline AI &amp; Stars Film Festival</h3><p>Best AI Film<br><b>“Rogue”</b></p></article>
+  <article data-rv style="--d:1"><span class="st">2× Best AI Film · 4× Gold</span><h3>Stars Intl · London Movie Awards</h3><p>+ Gold: Paris, Hollywood, International, New York<br><b>“Rogue”</b></p></article>
   <article data-rv style="--d:2"><span class="st">Winner</span><h3>Miller Tech Talk × Machine Cinema</h3><p>Best Hip-Hop Music Video<br><b>“The Green Lexicon”</b></p></article>
   <article data-rv style="--d:3"><span class="st">Top 11 Finalist</span><h3>Chroma Awards 2025</h3><p>Music Video, Hip-Hop / Rap<br><b>“Boss Level”</b></p></article>
 </section>
@@ -600,11 +613,14 @@ type ............... variable, reacts to cursor
       <p data-rv>Robin Warren. Los Angeles.</p>
     </div>
     <div class="about">
+      <figure class="me" data-rv><div class="sky" aria-hidden="true"></div><img src="assets/images/robin-carpet.png" alt="Robin Warren in an LA cap, sitting on a red flying carpet above the clouds" loading="lazy"><figcaption><span>●</span> CAM 06</figcaption></figure>
       <p class="say" data-rv>The <em>sound</em> approach to AI filmmaking. Over a <em>decade</em> of Hollywood post-production sound experience, and now I am building the images to match.</p>
       <dl class="facts" data-rv style="--d:1">
-        <div><dt>Background</dt><dd>Sound design &amp; mixing for film / TV<br>LMU School of Film and Television</dd></div>
+        <div><dt>Background</dt><dd>Mix technician, Westwind Media (2024–now) and Technicolor Sound / Formosa Group (8+ yrs)<br>B.A. Recording Arts, Loyola Marymount University</dd></div>
+        <div><dt>Mix credits</dt><dd>Snowfall · POSE · American Horror Story · Reservation Dogs · Insecure · Tell Me Lies · The Residence · The Space Race (Nat Geo)</dd></div>
+        <div><dt>Also</dt><dd>2× Machine Studios GenJam Champion · 2× Best Sound Design Nominee, LMU</dd></div>
         <div><dt>Disciplines</dt><dd>AI film direction · Sound design · Motion graphics · Game design · Front-end creative code</dd></div>
-        <div><dt>Toolkit</dt><dd class="tags"><span>Seedance 2.0</span><span>Veo 3</span><span>Midjourney</span><span>Runway</span><span>Kling</span><span>ElevenLabs</span><span>Suno</span><span>CapCut</span><span>Photoshop</span><span>Premiere</span><span>DaVinci Resolve</span><span>Pro Tools</span><span>Web Audio</span><span>Canvas</span></dd></div>
+        <div><dt>Toolkit</dt><dd class="tags"><span>Seedance 2.6</span><span>Veo 3</span><span>Kling</span><span>Luma Ray3</span><span>Nano Banana</span><span>Midjourney</span><span>Flux</span><span>Runway</span><span>Topaz</span><span>ElevenLabs</span><span>Suno</span><span>Claude</span><span>Codex</span><span>After Effects</span><span>Premiere</span><span>Photoshop</span><span>DaVinci Resolve</span><span>Pro Tools</span><span>Dolby Atmos</span><span>iZotope RX</span><span>Web Audio</span></dd></div>
       </dl>
     </div>
     <div class="contact">
@@ -612,6 +628,7 @@ type ............... variable, reacts to cursor
       <h2 data-rv>Let’s create <span>something</span></h2>
       <div class="links" data-rv>
         <a href="mailto:robinwarrenmedia@gmail.com"><span>Email<small>robinwarrenmedia@gmail.com</small></span>↗</a>
+        <a href="assets/Robin_Warren_Resume.pdf" target="_blank" rel="noopener"><span>Résumé<small>PDF, one page</small></span>↗</a>
         <a href="https://www.linkedin.com/in/robin-warren-96840721" target="_blank" rel="noopener"><span>LinkedIn<small>Résumé and history</small></span>↗</a>
         <a href="https://www.youtube.com/@Foofie4ev" target="_blank" rel="noopener"><span>YouTube<small>Full films</small></span>↗</a>
         <a href="https://www.instagram.com/robrobinrobert/" target="_blank" rel="noopener"><span>Instagram<small>Shorts and process</small></span>↗</a>
