@@ -1010,7 +1010,7 @@ const PROG = [
   ['Social / commercial', [
     ['Tennis with a Twist!', 'social-1-portrait', '0wwfD4u_R4Y'],
     ['Friends With Racquets', 'social-2-portrait', 'lQNae94oCh4'],
-    ['Summer Session!', 'social-3-portrait', '2Rk61Tojkpo'],
+    ['Summer Session!', 'social-3-portrait', '-65oYrg8LUE'],
     ['50/50 Club!', 'social-4-portrait', 'UgWN2wzvJG4']]],
   ['Motion graphics', [
     ['SLICE! The Tennis Card Game', 'mograph-1-landscape', 'uNLHcn-lsC4'],
@@ -1019,7 +1019,7 @@ const PROG = [
 ];
 const TEASE = {
   'Super Vicious — VLLNS': 'The VLLNS crew goes on a crime spree through Seoul. First the designer racks, then the vault.',
-  'Boss Level — VLLNS': 'Horns on, gold out, desert behind them. VLLNS turn a music video into a video game.',
+  'Boss Level — VLLNS': 'Horns on, gold out, desert behind them. The debut music video from VLLNS.',
   'Baseline Bounce — Mixed Doubles': 'Racket in the air! A sun-soaked tennis anthem, made for a four-hour music video jam.',
   'The Green Lexicon': 'One green vocabulary lesson, one very smoky closet. Starring Robin himself.',
   'Rogue': 'Night shift on an offshore rig. Then it all goes wrong. The first five minutes of a disaster film.',
@@ -1032,7 +1032,7 @@ const TEASE = {
   'BIO-BRAWL: Fighting is the Future': 'In the future only one sport matters: gene-modded martial artists against fighting robots.',
   'Tennis with a Twist!': 'Meet the Lime Forehand: one SLICE! card, squeezed for all the juice it has.',
   'Friends With Racquets': 'Tennis people, after dark. A black-and-white event promo, disco ball included.',
-  'Summer Session!': 'School’s out, game on. Notebook doodles jump off the page and onto the court.',
+  'Summer Session!': 'School’s out, game on. Notebook doodles hit the court in a commercial for LVBL.',
   '50/50 Club!': 'Fifty homers, fifty steals, a whole lot of lightning. Ohtani makes history.',
   'SLICE! The Tennis Card Game': 'Fruit meets racket. The trailer for the tennis card game Robin designed.',
   'Apocalypse Now!: War of The New Centurions': 'Coppola’s nightmare, reimagined in early-’90s South L.A. during the War on Drugs.',
@@ -1040,11 +1040,10 @@ const TEASE = {
 };
 const TAG = { 'Music videos': 'MV', 'Cinematic films': 'FILM', 'Anime': 'ANIME', 'Social / commercial': 'SOCIAL', 'Motion graphics': 'MOTION' };
 const items = [], guide = $('#guide'), PER = 8;
-// most acclaimed first, then the rest in format order
-const ACCLAIM = ['SXSW grand prize', 'Best AI film', 'Chroma finalist', 'Best hip-hop MV'];
-const PIN = { 'Dead Medium (Trailer)': 0.5, 'Slice Night': 3.5, 'Super Vicious — VLLNS': 3.6 }; // Dead Medium after Ready! Set! Death!; new films right after the award winners
-const rank = (a, t) => t in PIN ? PIN[t] : (k => k < 0 ? ACCLAIM.length : k)(ACCLAIM.indexOf(a));
-PROG.flatMap(([cat, list]) => list.map(x => [cat, ...x])).sort((a, b) => rank(a[4], a[1]) - rank(b[4], b[1])).forEach(([cat, title, file, yt, award]) => {
+// shelf order, top to bottom. Anything not listed follows in the order above.
+const ORDER = ['Super Vicious — VLLNS', 'Rogue', 'Ready! Set! Death!', 'Dead Medium (Trailer)', 'Boss Level — VLLNS', 'The Green Lexicon', 'Slice Night', 'BIO-BRAWL: Fighting is the Future', 'Baseline Bounce — Mixed Doubles', 'Apocalypse Now!: War of The New Centurions', 'SLICE! The Tennis Card Game'];
+const rank = t => { const k = ORDER.indexOf(t); return k < 0 ? ORDER.length : k; };
+PROG.flatMap(([cat, list]) => list.map(x => [cat, ...x])).sort((a, b) => rank(a[1]) - rank(b[1])).forEach(([cat, title, file, yt, award]) => {
   {
     const i = items.length, b = document.createElement('button'); b.className = 'row'; b.dataset.tag = TAG[cat];
     b.innerHTML = `<span class="n">2.${p2(i + 1)}</span><span class="t">${title}</span><span class="c">${award ? '<b>★</b> ' : ''}${TAG[cat]}</span>`; if (award) b.title = award;
