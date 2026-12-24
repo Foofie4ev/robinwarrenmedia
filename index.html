@@ -449,8 +449,53 @@ footer{border-top:1px solid var(--line)}
 .row.on{transform:translateX(9px);color:inherit}
 .row.on .t{background-color:var(--cy)}
 .row.on .n{color:var(--paper)}.row.on .c,.row.on .c b{color:#0b0c0e}
-.row.ins{animation:ins 420ms var(--out)}
-@keyframes ins{0%{transform:translateX(0)}35%{transform:translateX(26px)}100%{transform:translateX(9px)}}
+/* the loaded tape leaves a gap on the shelf */
+.row.out,.row.out:hover{transform:none;transition:none}
+.row.out::before{background:#030304;box-shadow:inset 0 3px 8px #000,inset 0 0 0 1px rgba(255,255,255,.05)}
+.row.out .t{background:none;box-shadow:none;color:var(--cy)}
+.row.out .c{opacity:.55}
+/* ---------- the deck: slot, flap, display ---------- */
+.mon{--dk:168px;position:relative;z-index:5}
+.vcr{flex-shrink:0;display:flex;align-items:center;gap:14px;margin-top:14px;padding:9px 16px;background:linear-gradient(180deg,#2b2e34,#17191d 14%,#121417 80%,#0a0b0d);border:1px solid #30343c;border-bottom-color:#000;border-radius:3px 3px 0 0}
+.vcr+.deck{margin-top:0;border-top:0}
+.slot{position:relative;flex:none;width:clamp(170px,46%,380px);height:42px;overflow:hidden;background:#000;border-radius:2px;box-shadow:0 0 0 1px #000,0 0 0 2px #3a3e46,inset 0 4px 10px #000;perspective:420px}
+.slot .sp{position:absolute;inset:0;transform:translateZ(-90px);filter:brightness(.5)}
+.slot .sp .row,.fly .row{position:absolute;left:0;top:0;transition:none;filter:none;pointer-events:none}
+.slot .sp .row{transform-origin:0 0}
+.flap{position:absolute;inset:0;transform-origin:50% 0;background:linear-gradient(180deg,rgba(70,75,84,.5),rgba(16,18,21,.6) 45%,rgba(8,9,11,.72));border-bottom:1px solid rgba(255,255,255,.18);transition:transform 170ms var(--out)}
+.slot.open .flap{transform:rotateX(86deg)}
+.vfd{flex:1;min-width:0;height:42px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px;background:#02090a;border-radius:2px;box-shadow:inset 0 0 0 1px #000,inset 0 2px 8px #000;font-family:var(--osd);font-size:24px;line-height:1;color:var(--cy);text-shadow:0 0 9px rgba(0,240,255,.7);white-space:nowrap;overflow:hidden}
+.vfd.busy #vfdM{animation:blk 260ms steps(2) infinite}
+@keyframes blk{50%{opacity:.25}}
+.vled{flex:none;width:8px;height:8px;border-radius:50%;background:#3a1512}
+.vcr.in .vled{background:var(--rec);box-shadow:0 0 8px var(--rec)}
+.blue{position:absolute;inset:0;z-index:1;display:none;place-items:center;background:#1420c4;font-family:var(--osd);font-size:clamp(20px,4vw,52px);line-height:1;color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.35)}
+.blue.on{display:grid}
+/* ---------- the flying tape: six flat faces around the spine, so it starts exactly on top of its row ---------- */
+.flyL{position:absolute;left:0;top:0;width:0;height:0;z-index:6;pointer-events:none}
+.fly{position:absolute;left:0;top:0;width:var(--w);height:var(--d);will-change:transform}
+.fly .shade{position:absolute;left:6%;right:6%;top:calc(var(--h)*-.35);height:calc(var(--h)*.9);background:#000;filter:blur(26px);opacity:0}
+.fly .box{position:absolute;inset:0;transform-style:preserve-3d}
+.fly .f{position:absolute;background:linear-gradient(180deg,#24262b,#101114 30%,#0c0d0f);backface-visibility:hidden}
+.fly .spn{inset:0;overflow:hidden;border-radius:1px 3px 3px 1px}
+.fly .spn .row{left:0;top:-2px}
+.fly .top{left:0;width:100%;height:var(--h);bottom:100%;transform-origin:50% 100%;transform:rotateX(90deg);overflow:hidden;border-radius:4px 4px 0 0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.025) 0 1px,transparent 1px 4px),linear-gradient(160deg,#34373e,#17191d 45%,#0d0e10);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.fly .bot{left:0;width:100%;height:var(--h);top:100%;transform-origin:50% 0;transform:rotateX(-90deg)}
+.fly .lft{top:0;height:100%;width:var(--h);right:100%;transform-origin:100% 50%;transform:rotateY(-90deg);background:linear-gradient(180deg,#3a3d44,#1b1d21)}
+.fly .rgt{top:0;height:100%;width:var(--h);left:100%;transform-origin:0 50%;transform:rotateY(90deg);background:linear-gradient(180deg,#3a3d44,#1b1d21)}
+.lbl{position:absolute;left:7%;right:7%;top:8%;height:46%;padding:3% 4%;background:#e9e4d6 repeating-linear-gradient(0deg,transparent 0 9px,rgba(0,0,0,.07) 9px 10px);color:#16171a;overflow:hidden;border-radius:2px}
+.lbl::before{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(180deg,var(--tc) 0 34%,#16171a 34% 42%,var(--tc) 42% 72%,#16171a 72% 80%,var(--tc) 80%)}
+.lbl b{display:block;font-family:var(--disp);font-weight:900;font-stretch:112%;font-size:calc(var(--w)*.058);line-height:1;text-transform:uppercase;letter-spacing:-.01em}
+.lbl i{display:block;font-style:normal;font-family:var(--osd);font-size:calc(var(--w)*.048);line-height:1;margin-bottom:1.5%;color:#4a4b4f}
+.win{position:absolute;bottom:9%;width:27%;height:30%;left:11%;background:#050506;border-radius:3px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14)}
+.win+.win{left:auto;right:11%}
+.win::before{content:"";position:absolute;left:50%;top:50%;width:150%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,transparent 0 24%,#3a2a20 24.5% 52%,transparent 53%)}
+.win::after{content:"";position:absolute;left:50%;top:50%;height:86%;aspect-ratio:1;margin:0;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#0a0a0b 0 30%,transparent 31%),repeating-conic-gradient(#e9e4d6 0 40deg,#8f8b80 40deg 60deg);animation:reel 1.1s linear infinite}
+@keyframes reel{to{transform:rotate(360deg)}}
+.brand{position:absolute;left:0;right:0;bottom:15%;text-align:center;font-family:var(--disp);font-weight:900;font-stretch:120%;font-size:calc(var(--w)*.034);color:#7d828c;letter-spacing:.02em}
+@media(max-width:900px){.mon{--dk:90px}.vcr{margin-top:8px;padding:5px 8px;gap:8px}.slot{height:26px;width:min(50%,240px)}.vfd{height:26px;font-size:17px;padding:0 8px}.vled{display:none}}
+@media(max-width:460px){.mon{position:sticky}.slot{width:52%}}
+@media(max-height:700px) and (min-width:901px){.mon{--dk:140px}.vcr{margin-top:8px;padding:6px 12px}.slot,.vfd{height:32px}.vfd{font-size:20px}.deck{padding:8px 12px}}
 .row:focus-visible{outline:1px solid var(--cy);outline-offset:-2px}
 @media(max-width:900px){.row{gap:5px;padding-right:15px}.row .n{padding-left:5px;font-size:14px}.row .t{font-size:11.5px;font-stretch:90%;padding-inline:5px}.row .c{font-size:8px;letter-spacing:.04em;padding:1px 3px}}
 @media(max-width:460px){.row{padding:4px 20px 4px 0}.row .t{font-size:13px;font-stretch:104%;padding:6px 8px}.row .c{font-size:9px}}
@@ -463,7 +508,8 @@ footer{border-top:1px solid var(--line)}
   #gate.closing::before{animation:none}
   .scope.hitfx{animation:none}
   .row::before,.links a::before{transition:none}
-  .row,.row.on,.row:hover{transition:none;transform:none}.row.ins{animation:none}
+  .row,.row.on,.row:hover{transition:none;transform:none}
+  .flap{transition:none}.vfd.busy #vfdM{animation:none}
 }
 </style>
 </head>
@@ -543,7 +589,7 @@ footer{border-top:1px solid var(--line)}
     <div class="head">
       <div class="no" aria-hidden="true">02</div>
       <h2 data-scr>Program guide</h2>
-      <p data-rv>Nineteen films across five formats. Pick a film from the playlist to tune the monitor, then watch the full cut.</p>
+      <p data-rv>Nineteen films across five formats. Pick a tape and it loads into the deck. Pick it again to watch the full cut.</p>
     </div>
     <div class="work">
       <div class="mon">
@@ -551,14 +597,21 @@ footer{border-top:1px solid var(--line)}
           <div class="scr">
             <video id="monV" muted loop playsinline preload="none"></video>
             <canvas id="monS" width="96" height="54" aria-hidden="true"></canvas>
+            <div class="blue" id="monB" aria-hidden="true"></div>
             <div class="o tl" id="monCh">CH 2.01</div>
             <div class="o tr" id="monCat"></div>
             <button class="hit" id="monHit" aria-label="Watch full film"><span>▶ Watch full film</span></button>
           </div>
           <img class="frame" src="assets/images/monitor-frame.jpg" alt="">
         </div>
+        <div class="vcr" id="vcr" aria-hidden="true">
+          <div class="slot" id="slot"><div class="sp" id="slotSp"></div><div class="flap"></div></div>
+          <div class="vfd" id="vfd"><span id="vfdM">NO TAPE</span><span id="vfdC">--:--</span></div>
+          <i class="vled"></i>
+        </div>
+        <div class="flyL" id="flyL" aria-hidden="true"></div>
         <div class="deck">
-          <div><div class="k" id="deckK">Now showing</div><h3 id="deckT">&nbsp;</h3></div>
+          <div><div class="k" id="deckK">Now showing</div><h3 id="deckT">Pick a tape</h3></div>
           <button class="btn pri" id="deckW" aria-label="Watch full film">▶ Watch<span class="x">&nbsp;full film</span></button>
         </div>
       </div>
@@ -762,7 +815,11 @@ const sfx = {
   open: () => { noise({ t: 0.3, v: 0.12, f: 400, f2: 4000, q: 2 }); tone({ f: 220, f2: 880, t: 0.25, v: 0.08, type: 'triangle' }); },
   close: () => tone({ f: 880, f2: 180, t: 0.2, v: 0.08, type: 'triangle' }),
   power: () => { tone({ f: 60, f2: 38, type: 'sine', t: 0.5, v: 0.5 }); tone({ f: 200, f2: 15000, type: 'sine', t: 0.7, v: 0.03 }); noise({ t: 0.7, v: 0.22, f: 1200, f2: 6000, q: 0.4, when: 0.18 }); tone({ f: 523, t: 0.12, v: 0.1, when: 0.75 }); tone({ f: 784, t: 0.22, v: 0.1, when: 0.86 }); },
-  tape: () => { tone({ f: 90, f2: 55, type: 'square', t: 0.07, v: 0.16, lp: 900 }); noise({ t: 0.05, v: 0.25, f: 1800, q: 0.8, when: 0.02 }); tone({ f: 140, f2: 170, type: 'sawtooth', t: 0.5, v: 0.035, lp: 500, when: 0.12 }); },
+pull: () => { noise({ t: 0.16, v: 0.13, f: 1400, f2: 3200, q: 1 }); tone({ f: 150, f2: 90, t: 0.05, v: 0.08, lp: 900, when: 0.12 }); },
+  fly: () => noise({ t: 0.6, v: 0.09, f: 350, f2: 2600, q: 1.4 }),
+  flap: () => { noise({ t: 0.035, v: 0.2, f: 2600, q: 1 }); tone({ f: 420, f2: 260, t: 0.04, v: 0.06, lp: 1600 }); },
+  motor: (t = 0.34) => { tone({ f: 118, f2: 150, type: 'sawtooth', t, v: 0.06, lp: 620 }); noise({ t, v: 0.03, f: 900, q: 2 }); },
+  clunk: () => { tone({ f: 92, f2: 48, t: 0.1, v: 0.24, lp: 800 }); noise({ t: 0.06, v: 0.26, f: 1500, q: 0.7 }); tone({ f: 160, f2: 210, type: 'sawtooth', t: 0.6, v: 0.025, lp: 500, when: 0.12 }); },
   off: () => { tone({ f: 600, f2: 30, type: 'sawtooth', t: 0.4, v: 0.14, lp: 1800 }); noise({ t: 0.12, v: 0.15, f: 2000 }); }
 };
 
@@ -963,10 +1020,12 @@ PROG.flatMap(([cat, list]) => list.map(x => [cat, ...x])).sort((a, b) => rank(a[
     guide.appendChild(b); items.push({ title, cat, file, yt, award, el: b, tall: file.includes('portrait') });
   }
 });
-const monV = $('#monV'), monS = $('#monS'); let picked = -1, sel = -1, ready = true, userHas = false, workVis = false, hov;
+const monV = $('#monV'), monS = $('#monS'), monB = $('#monB'), mon = $('.mon'), slot = $('#slot'), slotSp = $('#slotSp'), flyL = $('#flyL'), vfd = $('#vfd');
+let sel = -1, loaded = -1, busy = false, gen = 0, anims = [], since = 0, ready = true, userHas = false, workVis = false;
 const WATCH = $('#deckW').innerHTML;
-function select(i, quiet) {
-  if (i === sel) return; sel = i; const it = items[i];
+// cue: point the monitor, title and Watch button at a film (the picture stays hidden until its tape is in)
+function cue(i) {
+  sel = i; const it = items[i];
   items.forEach((x, k) => { x.el.classList.toggle('on', k === i); x.el.setAttribute('aria-current', k === i); });
   $('#monCh').textContent = `CH 2.${p2(i + 1)}`; $('#monCat').textContent = it.cat.toUpperCase();
   $('#deckK').textContent = it.award ? `${it.cat} · ${it.award}` : it.cat; $('#deckT').textContent = it.title;
@@ -974,9 +1033,82 @@ function select(i, quiet) {
   if (soon) $('#deckW').removeAttribute('aria-label'); else $('#deckW').setAttribute('aria-label', 'Watch full film');
   if (guide.scrollHeight > guide.clientHeight + 2) { const r = it.el; if (r.offsetTop < guide.scrollTop - 2 || r.offsetTop + r.offsetHeight > guide.scrollTop + guide.clientHeight + 2) guide.scrollTop = items[Math.floor(i / PER) * PER].el.offsetTop; }
   ready = false; monV.src = `${V}${it.file}.mp4`; monV.play().catch(() => {});
-  if (!quiet) { if (userHas) sfx.tape(); sfx.stat(0.22); it.el.classList.remove('ins'); void it.el.offsetWidth; it.el.classList.add('ins'); }
-  burst(monS, 220, () => ready);
 }
+/* ---------- tape deck: shelf → 3D flight → slot ---------- */
+const TAPE = 1700; // ms from shelf to slot
+const osd = (m, blink) => { $('#vfdM').textContent = m; vfd.classList.toggle('busy', !!blink); };
+const spine = it => `<div class="row" data-tag="${it.el.dataset.tag}" style="width:${it.el.offsetWidth}px;height:${it.el.offsetHeight}px">${it.el.innerHTML}</div>`;
+const rel = r => { const m = mon.getBoundingClientRect(); return { x: r.left - m.left, y: r.top - m.top, w: r.width, h: r.height }; };
+const shelfAt = it => { const r = rel(it.el.getBoundingClientRect()); return { x: r.x, y: r.y + 2, w: it.el.offsetWidth - 10, h: it.el.offsetHeight - 4 }; };
+const run = (el, kf, o) => { const a = el.animate(kf, { fill: 'both', ...o }); anims.push(a); return a.finished.catch(() => {}); };
+const wait = ms => new Promise(r => setTimeout(r, ms));
+function seat(i) { // the tape as seen through the slot
+  if (i < 0) { slotSp.innerHTML = ''; return; }
+  const it = items[i]; slotSp.innerHTML = spine(it);
+  slotSp.firstChild.style.transform = `scale(${slot.clientWidth / (it.el.offsetWidth - 10)},${slot.clientHeight / (it.el.offsetHeight - 4)}) translateY(-2px)`;
+}
+function makeTape(i) {
+  const it = items[i], a = shelfAt(it), el = document.createElement('div'); el.className = 'fly'; el.dataset.i = i;
+  el.style.cssText = `--w:${a.w}px;--d:${a.h}px;--h:${a.w * 0.54}px`;
+  el.innerHTML = `<div class="shade"></div><div class="box" data-tag="${it.el.dataset.tag}"><div class="f bot"></div><div class="f lft"></div><div class="f rgt"></div>
+    <div class="f top" style="--tc:${getComputedStyle(it.el).getPropertyValue('--tc')}"><div class="lbl"><i>RW-TV · 2.${p2(i + 1)} · ${it.cat}</i><b>${it.title}</b></div><div class="win"></div><div class="win"></div><div class="brand">T-120</div></div>
+    <div class="f spn">${spine(it)}</div></div>`;
+  flyL.appendChild(el); return { el, box: $('.box', el), shade: $('.shade', el), a };
+}
+// outer moves and scales, box turns in 3D. Both are measured from the tape's centre.
+const mv = (t, cx, cy, sx, sy = sx) => `translate(${cx - t.a.w / 2}px,${cy - t.a.h / 2}px) scale(${sx},${sy})`;
+const rot = (z, y, x) => `perspective(1100px) rotateZ(${z}deg) rotateY(${y}deg) rotateX(${x}deg)`;
+const E1 = 'cubic-bezier(.3,.7,.3,1)', E2 = 'cubic-bezier(.5,0,.25,1)', E3 = 'linear', E4 = 'cubic-bezier(.55,0,.35,1)';
+function flyIn(t) {
+  const a = t.a, s = rel(slot.getBoundingClientRect()), c = rel($('.crt').getBoundingClientRect()), H = a.w * 0.54;
+  const big = Math.min(1.35, c.w * 0.74 / a.w, c.h * 0.82 / H), ax = a.x + a.w / 2, ay = a.y + a.h / 2, sx = s.x + s.w / 2, sy = s.y + s.h / 2, X = c.x + c.w / 2, Y = c.y + c.h / 2 + H * big * 0.44;
+  run(t.shade, [{ opacity: 0, offset: 0 }, { opacity: 0.6, offset: 0.4 }, { opacity: 0.6, offset: 0.64 }, { opacity: 0, offset: 0.92 }, { opacity: 0, offset: 1 }], { duration: TAPE });
+  run(t.box, [
+    { transform: rot(0, 0, 0), easing: E1, offset: 0 }, { transform: rot(0, -16, -8), easing: E2, offset: 0.14 },
+    { transform: rot(-5, -26, -64), easing: E3, offset: 0.42 }, { transform: rot(3, 14, -76), easing: E4, offset: 0.64 },
+    { transform: rot(0, 0, -14), easing: E1, offset: 0.92 }, { transform: rot(0, 0, 0), offset: 1 }], { duration: TAPE });
+  return run(t.el, [
+    { transform: mv(t, ax, ay, 1), easing: E1, offset: 0 }, { transform: mv(t, ax + a.w * 0.16, ay, 1.05), easing: E2, offset: 0.14 },
+    { transform: mv(t, X - 8, Y, big), easing: E3, offset: 0.42 }, { transform: mv(t, X + 10, Y - 4, big * 1.02), easing: E4, offset: 0.64 },
+    { transform: mv(t, sx, sy, s.w / a.w * 1.12, s.h / a.h * 1.12), easing: E1, offset: 0.92 }, { transform: mv(t, sx, sy, s.w / a.w, s.h / a.h), offset: 1 }], { duration: TAPE });
+}
+async function eject(i, ok, snd) {
+  slot.classList.add('open'); if (snd) { sfx.flap(); sfx.motor(0.26); }
+  await run(slotSp, [{ transform: 'translateZ(-90px)', filter: 'brightness(.5)' }, { transform: 'translateZ(0)', filter: 'brightness(1)' }], { duration: 260, easing: 'ease-out' });
+  if (!ok()) return;
+  const t = makeTape(i), a = t.a, s = rel(slot.getBoundingClientRect()), g = rel(guide.getBoundingClientRect()); seat(-1);
+  const top = getComputedStyle(guide).overflowY === 'visible' ? a.y : Math.max(g.y - a.h, Math.min(g.y + g.h, a.y)), gone = top !== a.y; // paged out of view: slip past the shelf edge
+  const sx = s.x + s.w / 2, sy = s.y + s.h / 2, ax = a.x + a.w / 2, ay = top + a.h / 2;
+  run(t.box, [{ transform: rot(0, 0, 0) }, { transform: rot(4, 24, -40), offset: 0.45 }, { transform: rot(0, 0, 0) }], { duration: 620, easing: 'ease-in-out' });
+  await run(t.el, [{ transform: mv(t, sx, sy, s.w / a.w, s.h / a.h), opacity: 1 }, { transform: mv(t, (sx + ax) / 2, Math.max(sy, ay) + 24, 0.85), opacity: 1, offset: 0.5 }, { transform: mv(t, ax, ay, 1), opacity: gone ? 0 : 1 }], { duration: 620, easing: 'ease-in-out' });
+  if (!ok()) return; t.el.remove(); items[i].el.classList.remove('out');
+}
+function settle(snd) { // the one place that defines "tape is in and playing"
+  busy = false; loaded = sel; anims.forEach(a => a.cancel()); anims = []; flyL.innerHTML = '';
+  items.forEach((x, k) => x.el.classList.toggle('out', k === loaded)); seat(loaded);
+  slot.classList.remove('open'); $('#vcr').classList.add('in'); monB.classList.remove('on'); osd('PLAY ▶');
+  try { monV.currentTime = 0; } catch (e) {}
+  if (workVis) monV.play().catch(() => {}); if (snd) sfx.stat(0.22); burst(monS, 220, () => ready);
+}
+function finish() { if (busy) { gen++; settle(false); } }
+async function loadTape(i, auto) {
+  finish(); if (i === loaded) return;
+  const prev = loaded, g = ++gen, ok = () => g === gen, snd = !auto; busy = true; since = performance.now(); cue(i);
+  if (RM) { settle(false); return; }
+  monB.textContent = prev < 0 ? 'LOADING' : 'EJECT'; monB.classList.add('on'); osd(prev < 0 ? 'LOAD' : 'EJECT', true);
+  if (!auto) { const d = $('.deck').getBoundingClientRect().bottom + 12 - innerHeight; if (d > 0) scrollBy({ top: d, behavior: 'smooth' }); } // keep the slot on screen
+  const t = makeTape(i); items[i].el.classList.add('out'); if (snd) sfx.pull();
+  const fl = flyIn(t); if (prev >= 0) eject(prev, ok, snd);
+  await wait(TAPE * 0.16); if (!ok()) return; if (snd) sfx.fly();
+  await wait(TAPE * 0.5); if (!ok()) return; slot.classList.add('open'); osd('LOAD', true); monB.textContent = 'LOADING'; if (snd && prev < 0) sfx.flap();
+  await fl; if (!ok()) return;
+  seat(i); t.el.remove(); if (snd) sfx.motor();
+  await run(slotSp, [{ transform: 'translateZ(0)', filter: 'brightness(1)' }, { transform: 'translateZ(-90px)', filter: 'brightness(.5)' }], { duration: 280, easing: 'cubic-bezier(.4,0,.8,.6)' });
+  if (!ok()) return; slot.classList.remove('open'); if (snd) sfx.clunk();
+  await wait(150); if (!ok()) return; settle(snd);
+}
+addEventListener('resize', () => { finish(); seat(loaded); });
+monV.addEventListener('timeupdate', () => { if (loaded >= 0 && !busy) $('#vfdC').textContent = `0:${p2(monV.currentTime)}`; });
 monV.addEventListener('playing', () => ready = true);
 monV.addEventListener('error', () => ready = true);
 function takeRemote() { userHas = true; }
@@ -992,27 +1124,31 @@ guide.addEventListener('scroll', pageInfo, { passive: true });
 const page = d => { takeRemote(); const rh = items[0].el.getBoundingClientRect().height || 1, n = Math.max(1, Math.floor(guide.clientHeight / rh + 0.05)); guide.scrollTo({ top: Math.max(0, Math.round(guide.scrollTop / rh / n) + d) * n * rh, behavior: RM ? 'auto' : 'smooth' }); };
 $('#pgUp').onclick = () => page(-1); $('#pgDn').onclick = () => page(1);
 items.forEach((it, i) => {
-  it.el.addEventListener('pointerenter', e => { if (e.pointerType !== 'mouse') return; clearTimeout(hov); hov = setTimeout(() => { takeRemote(); select(i); }, 140); });
-  it.el.addEventListener('pointerleave', () => clearTimeout(hov));
-  it.el.addEventListener('focus', () => { if (it.el.matches(':focus-visible')) { takeRemote(); select(i); } });
-  it.el.addEventListener('click', () => { takeRemote(); clearTimeout(hov); if (picked === i) openFilm(it, it.el); else { picked = i; select(i); } });
+  it.el.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') takeRemote(); });
+  it.el.addEventListener('focus', () => { if (it.el.matches(':focus-visible')) takeRemote(); });
+  // first pick loads the tape, picking the loaded tape opens the film; an impatient second click skips the flight
+  it.el.addEventListener('click', () => { takeRemote(); if (busy && sel === i) { if (performance.now() - since > 450) finish(); } else if (loaded === i) openFilm(it, it.el); else loadTape(i); });
   it.el.addEventListener('keydown', e => { const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (d) { e.preventDefault(); items[(i + d + items.length) % items.length].el.focus(); } });
 });
 $('#monHit').onclick = e => openFilm(items[sel], e.currentTarget);
 $('#deckW').onclick = e => openFilm(items[sel], e.currentTarget);
 new IntersectionObserver(es => {
   workVis = es[0].isIntersecting;
-  if (workVis && sel < 0) select(0, true);
-  if (workVis) monV.play().catch(() => {}); else monV.pause();
+  if (!workVis) finish();
+  if (workVis && sel >= 0) monV.play().catch(() => {}); else monV.pause();
 }, { threshold: 0.05 }).observe($('#ch2'));
-setInterval(() => { if (workVis && !userHas && !RM && live && !lb.classList.contains('on')) select((sel + 1) % items.length); }, 7000);
+// the deck loads its own first tape when it comes into view, then keeps swapping until someone takes over
+osd('NO TAPE'); monB.textContent = 'NO TAPE'; monB.classList.add('on');
+let crtVis = false; const free = () => crtVis && !userHas && !busy && live && !lb.classList.contains('on') && !document.hidden;
+new IntersectionObserver(es => { crtVis = es[0].isIntersecting; if (crtVis && loaded < 0) setTimeout(() => { if (crtVis && live && !busy && loaded < 0) loadTape(0, true); }, 600); }, { threshold: 0.5 }).observe($('.crt'));
+setInterval(() => { if (!RM && free() && loaded >= 0) loadTape((loaded + 1) % items.length, true); }, 12000);
 
 /* ============================================================
    LIGHTBOX
    ============================================================ */
 const lb = $('#lb'), lbF = $('#lbF'); let lbFrom;
 function openFilm(it, from) {
-  if (!it || !(it.yt || it.src)) return; lbFrom = from; sfx.open();
+  if (!it || !(it.yt || it.src)) return; finish(); lbFrom = from; sfx.open();
   $('#lbT').textContent = it.title; lb.classList.toggle('tall', !!it.tall); lb.classList.toggle('game', !!it.src);
   lbF.src = it.src || `https://www.youtube-nocookie.com/embed/${it.yt}?autoplay=1&rel=0`;
   $('#lbY').href = it.src || `https://www.youtube.com/watch?v=${it.yt}`; $('#lbY').textContent = it.src ? 'Open in its own tab ↗' : 'Not loading? Open on YouTube ↗';
