@@ -419,7 +419,6 @@ footer{border-top:1px solid var(--line)}
 .lb-in iframe{position:absolute;inset:0}
 #lb.game .lb-in{aspect-ratio:390/780}
 @media(max-width:520px){#lb.game .lb-in{aspect-ratio:auto;width:100%;height:100%}}
-#deckW:disabled{background:transparent;color:var(--dim);border-color:var(--line);cursor:default}
 #monHit:disabled{display:none}
 @media(max-width:1000px){.phone{height:auto;width:min(calc(100% - 18px),140px);max-height:none;border-width:2px;border-radius:12px}}
 @media(max-height:560px){.card .v.game{min-height:176px}.phone{width:74px;height:auto}.phone span{font-size:8px;padding:3px 6px}}
@@ -455,9 +454,9 @@ footer{border-top:1px solid var(--line)}
 .row.out .t{background:none;box-shadow:none;color:var(--cy)}
 .row.out .c{opacity:.55}
 /* ---------- the deck: slot, flap, display ---------- */
-.mon{--dk:168px;position:relative;z-index:5}
+.mon{--dk:186px;position:relative;z-index:5}
 .vcr{flex-shrink:0;display:flex;align-items:center;gap:14px;margin-top:14px;padding:9px 16px;background:linear-gradient(180deg,#2b2e34,#17191d 14%,#121417 80%,#0a0b0d);border:1px solid #30343c;border-bottom-color:#000;border-radius:3px 3px 0 0}
-.vcr+.deck{margin-top:0;border-top:0}
+.mon .deck{margin-top:0;border-top:0}
 .slot{position:relative;flex:none;width:clamp(170px,46%,380px);height:42px;overflow:hidden;background:#000;border-radius:2px;box-shadow:0 0 0 1px #000,0 0 0 2px #3a3e46,inset 0 4px 10px #000;perspective:420px}
 .slot .sp{position:absolute;inset:0;transform:translateZ(-90px);filter:brightness(.5)}
 .slot .sp .row,.fly .row{position:absolute;left:0;top:0;transition:none;filter:none;pointer-events:none}
@@ -465,7 +464,15 @@ footer{border-top:1px solid var(--line)}
 .flap{position:absolute;inset:0;transform-origin:50% 0;background:linear-gradient(180deg,rgba(70,75,84,.5),rgba(16,18,21,.6) 45%,rgba(8,9,11,.72));border-bottom:1px solid rgba(255,255,255,.18);transition:transform 170ms var(--out)}
 .slot.open .flap{transform:rotateX(86deg)}
 .vfd{flex:1;min-width:0;height:42px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 12px;background:#02090a;border-radius:2px;box-shadow:inset 0 0 0 1px #000,inset 0 2px 8px #000;font-family:var(--osd);font-size:24px;line-height:1;color:var(--cy);text-shadow:0 0 9px rgba(0,240,255,.7);white-space:nowrap;overflow:hidden}
+button.vfd{text-align:left;cursor:default;opacity:1;border:0}
 .vfd.busy #vfdM{animation:blk 260ms steps(2) infinite}
+/* tape in: PLAY lights up as a key and starts the full film */
+.vfd.rdy{cursor:pointer;padding-left:5px}
+.vfd.rdy #vfdM{align-self:stretch;margin:5px 0;padding:0 14px;display:flex;align-items:center;background:var(--cy);color:var(--ink);text-shadow:none;border-radius:2px;box-shadow:0 0 14px rgba(0,240,255,.45),inset 0 -3px 0 rgba(0,0,0,.22);transition:background-color 120ms,box-shadow 120ms,transform 80ms}
+.vfd.rdy:hover #vfdM{background:var(--paper);box-shadow:0 0 22px rgba(0,240,255,.75),inset 0 -3px 0 rgba(0,0,0,.22)}
+.vfd.rdy:active #vfdM{transform:translateY(2px);box-shadow:0 0 10px rgba(0,240,255,.5)}
+.vfd:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+.tease{margin-top:6px;min-height:1.35em;font-family:var(--disp);font-weight:400;font-size:17px;line-height:1.35;color:#c4c5bf;text-wrap:pretty}
 @keyframes blk{50%{opacity:.25}}
 .vled{flex:none;width:8px;height:8px;border-radius:50%;background:#3a1512}
 .vcr.in .vled{background:var(--rec);box-shadow:0 0 8px var(--rec)}
@@ -493,9 +500,13 @@ footer{border-top:1px solid var(--line)}
 .win::after{content:"";position:absolute;left:50%;top:50%;height:86%;aspect-ratio:1;margin:0;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,#0a0a0b 0 30%,transparent 31%),repeating-conic-gradient(#e9e4d6 0 40deg,#8f8b80 40deg 60deg);animation:reel 1.1s linear infinite}
 @keyframes reel{to{transform:rotate(360deg)}}
 .brand{position:absolute;left:0;right:0;bottom:15%;text-align:center;font-family:var(--disp);font-weight:900;font-stretch:120%;font-size:calc(var(--w)*.034);color:#7d828c;letter-spacing:.02em}
-@media(max-width:900px){.mon{--dk:90px}.vcr{margin-top:8px;padding:5px 8px;gap:8px}.slot{height:26px;width:min(50%,240px)}.vfd{height:26px;font-size:17px;padding:0 8px}.vled{display:none}}
+@media(max-width:900px){.mon{--dk:112px}.vcr{margin-top:8px;padding:5px 8px;gap:8px}.slot{height:26px;width:min(50%,240px)}.vfd{height:26px;font-size:17px;padding:0 8px}.vled{display:none}.vfd.rdy{padding-left:3px}.vfd.rdy #vfdM{margin:3px 0;padding:0 9px}.tease{margin-top:3px;font-size:12px;font-stretch:92%;line-height:1.3;min-height:2.6em}}
 @media(max-width:460px){.mon{position:sticky}.slot{width:52%}}
-@media(max-height:700px) and (min-width:901px){.mon{--dk:140px}.vcr{margin-top:8px;padding:6px 12px}.slot,.vfd{height:32px}.vfd{font-size:20px}.deck{padding:8px 12px}}
+@media(max-height:700px) and (min-width:901px){.mon{--dk:124px}.vcr{margin-top:8px;padding:6px 12px}.slot,.vfd{height:32px}.vfd{font-size:20px}.deck{padding:8px 12px}.deck .k{display:none}.deck h3{margin-top:0;font-size:20px}.tease{font-size:15px;margin-top:3px}}
+/* mid widths: always hold two teaser lines so the panel never jumps between tapes */
+@media(min-width:901px) and (max-width:1300px){.mon{--dk:206px}.tease{min-height:2.7em}}
+@media(min-width:901px) and (max-width:1300px) and (max-height:700px){.mon{--dk:146px}}
+@media(max-width:460px){.vcr{padding:7px 8px}.slot,.vfd{height:34px}.vfd{font-size:20px}.crt{width:min(100%,calc(31svh*5/3))}}
 .row:focus-visible{outline:1px solid var(--cy);outline-offset:-2px}
 @media(max-width:900px){.row{gap:5px;padding-right:15px}.row .n{padding-left:5px;font-size:14px}.row .t{font-size:11.5px;font-stretch:90%;padding-inline:5px}.row .c{font-size:8px;letter-spacing:.04em;padding:1px 3px}}
 @media(max-width:460px){.row{padding:4px 20px 4px 0}.row .t{font-size:13px;font-stretch:104%;padding:6px 8px}.row .c{font-size:9px}}
@@ -589,7 +600,7 @@ footer{border-top:1px solid var(--line)}
     <div class="head">
       <div class="no" aria-hidden="true">02</div>
       <h2 data-scr>Program guide</h2>
-      <p data-rv>Nineteen films across five formats. Pick a tape and it loads into the deck. Pick it again to watch the full cut.</p>
+      <p data-rv>Nineteen films across five formats. Pick a tape and it loads into the deck. Hit PLAY for the full film.</p>
     </div>
     <div class="work">
       <div class="mon">
@@ -600,19 +611,18 @@ footer{border-top:1px solid var(--line)}
             <div class="blue" id="monB" aria-hidden="true"></div>
             <div class="o tl" id="monCh">CH 2.01</div>
             <div class="o tr" id="monCat"></div>
-            <button class="hit" id="monHit" aria-label="Watch full film"><span>▶ Watch full film</span></button>
+            <button class="hit" id="monHit" aria-label="Play full film"><span>▶ Play</span></button>
           </div>
           <img class="frame" src="assets/images/monitor-frame.jpg" alt="">
         </div>
-        <div class="vcr" id="vcr" aria-hidden="true">
-          <div class="slot" id="slot"><div class="sp" id="slotSp"></div><div class="flap"></div></div>
-          <div class="vfd" id="vfd"><span id="vfdM">NO TAPE</span><span id="vfdC">--:--</span></div>
+        <div class="vcr" id="vcr">
+          <div class="slot" id="slot" aria-hidden="true"><div class="sp" id="slotSp"></div><div class="flap"></div></div>
+          <button class="vfd" id="vfd" disabled><span id="vfdM">NO TAPE</span><span id="vfdC" aria-hidden="true">--:--</span></button>
           <i class="vled"></i>
         </div>
         <div class="flyL" id="flyL" aria-hidden="true"></div>
         <div class="deck">
-          <div><div class="k" id="deckK">Now showing</div><h3 id="deckT">Pick a tape</h3></div>
-          <button class="btn pri" id="deckW" aria-label="Watch full film">▶ Watch<span class="x">&nbsp;full film</span></button>
+          <div><div class="k" id="deckK">Now showing</div><h3 id="deckT">Pick a tape</h3><p class="tease" id="deckB">Nineteen tapes on the shelf. Pick one and it loads itself.</p></div>
         </div>
       </div>
       <div class="list">
@@ -981,7 +991,7 @@ new IntersectionObserver(es => { heroAud = es[0].isIntersecting; if (!heroAud) e
    ============================================================ */
 const V = 'assets/videos/';
 const PROG = [
-  // yt '' = not on YouTube yet: the tape still previews, the watch buttons read "Full film soon"
+  // yt '' = not on YouTube yet: the tape still loads and previews, the display reads COMING SOON
   ['Music videos', [
     ['Super Vicious — VLLNS', 'supervicious-landscape', 'E5DeWX6W5Fk'],
     ['Boss Level — VLLNS', 'mv-1-landscape', 'xsnBEY0z5LU', 'Chroma finalist'],
@@ -1007,6 +1017,27 @@ const PROG = [
     ['Apocalypse Now!: War of The New Centurions', 'mograph-2-landscape', 'FdGLJ62gujo'],
     ['BIO-BRAWL: Title Sequence', 'mograph-3-landscape', 'kYi9El_0j98']]]
 ];
+const TEASE = {
+  'Super Vicious — VLLNS': 'The VLLNS crew goes on a crime spree through Seoul. First the designer racks, then the vault.',
+  'Boss Level — VLLNS': 'Horns on, gold out, desert behind them. VLLNS turn a music video into a video game.',
+  'Baseline Bounce — Mixed Doubles': 'Racket in the air! A sun-soaked tennis anthem, made for a four-hour music video jam.',
+  'The Green Lexicon': 'One green vocabulary lesson, one very smoky closet. Starring Robin himself.',
+  'Rogue': 'Night shift on an offshore rig. Then it all goes wrong. The first five minutes of a disaster film.',
+  'Dead Medium (Trailer)': 'A struggling painter. Stolen brushes. A door into the high art world, and maybe something darker.',
+  'Gold Vein (Concept)': 'Lanterns, a black tunnel and men chasing gold. An early mood piece for a film still brewing.',
+  'Operation Highjump (Teaser Trailer)': 'A U.S. Navy expedition heads into the ice. A black-and-white teaser for a short film.',
+  'Slice Night': 'What if a tennis match was a shonen anime, and every shot was a fruit?',
+  'Slice! The Manga': 'Served up just how you like it: a tennis manga that rips right off the page.',
+  'Ready! Set! Death!': 'Souped-up cars, a roaring crowd and a finish line not everyone will see.',
+  'BIO-BRAWL: Fighting is the Future': 'In the future only one sport matters: gene-modded martial artists against fighting robots.',
+  'Tennis with a Twist!': 'Meet the Lime Forehand: one SLICE! card, squeezed for all the juice it has.',
+  'Friends With Racquets': 'Tennis people, after dark. A black-and-white event promo, disco ball included.',
+  'Summer Session!': 'School’s out, game on. Notebook doodles jump off the page and onto the court.',
+  '50/50 Club!': 'Fifty homers, fifty steals, a whole lot of lightning. Ohtani makes history.',
+  'SLICE! The Tennis Card Game': 'Fruit meets racket. The trailer for the tennis card game Robin designed.',
+  'Apocalypse Now!: War of The New Centurions': 'Coppola’s nightmare, reimagined in early-’90s South L.A. during the War on Drugs.',
+  'BIO-BRAWL: Title Sequence': 'Boot up the old TV. The 25th Annual BIO-BRAWL Finals are live from Rio.'
+};
 const TAG = { 'Music videos': 'MV', 'Cinematic films': 'FILM', 'Anime': 'ANIME', 'Social / commercial': 'SOCIAL', 'Motion graphics': 'MOTION' };
 const items = [], guide = $('#guide'), PER = 8;
 // most acclaimed first, then the rest in format order
@@ -1022,21 +1053,19 @@ PROG.flatMap(([cat, list]) => list.map(x => [cat, ...x])).sort((a, b) => rank(a[
 });
 const monV = $('#monV'), monS = $('#monS'), monB = $('#monB'), mon = $('.mon'), slot = $('#slot'), slotSp = $('#slotSp'), flyL = $('#flyL'), vfd = $('#vfd');
 let sel = -1, loaded = -1, busy = false, gen = 0, anims = [], since = 0, ready = true, userHas = false, workVis = false;
-const WATCH = $('#deckW').innerHTML;
 // cue: point the monitor, title and Watch button at a film (the picture stays hidden until its tape is in)
 function cue(i) {
   sel = i; const it = items[i];
   items.forEach((x, k) => { x.el.classList.toggle('on', k === i); x.el.setAttribute('aria-current', k === i); });
   $('#monCh').textContent = `CH 2.${p2(i + 1)}`; $('#monCat').textContent = it.cat.toUpperCase();
-  $('#deckK').textContent = it.award ? `${it.cat} · ${it.award}` : it.cat; $('#deckT').textContent = it.title;
-  const soon = !it.yt; $('#deckW').disabled = $('#monHit').disabled = soon; $('#deckW').innerHTML = soon ? 'Full film soon' : WATCH;
-  if (soon) $('#deckW').removeAttribute('aria-label'); else $('#deckW').setAttribute('aria-label', 'Watch full film');
+  $('#deckK').textContent = it.award ? `${it.cat} · ${it.award}` : it.cat; $('#deckT').textContent = it.title; $('#deckB').textContent = TEASE[it.title] || '';
+  $('#monHit').disabled = !it.yt; $('#monHit').setAttribute('aria-label', 'Play ' + it.title);
   if (guide.scrollHeight > guide.clientHeight + 2) { const r = it.el; if (r.offsetTop < guide.scrollTop - 2 || r.offsetTop + r.offsetHeight > guide.scrollTop + guide.clientHeight + 2) guide.scrollTop = items[Math.floor(i / PER) * PER].el.offsetTop; }
   ready = false; monV.src = `${V}${it.file}.mp4`; monV.play().catch(() => {});
 }
 /* ---------- tape deck: shelf → 3D flight → slot ---------- */
 const TAPE = 1700; // ms from shelf to slot
-const osd = (m, blink) => { $('#vfdM').textContent = m; vfd.classList.toggle('busy', !!blink); };
+const osd = (m, blink, play) => { $('#vfdM').textContent = m; vfd.classList.toggle('busy', !!blink); vfd.classList.toggle('rdy', !!play); vfd.disabled = !play; if (play) vfd.setAttribute('aria-label', 'Play ' + items[sel].title); else vfd.removeAttribute('aria-label'); };
 const spine = it => `<div class="row" data-tag="${it.el.dataset.tag}" style="width:${it.el.offsetWidth}px;height:${it.el.offsetHeight}px">${it.el.innerHTML}</div>`;
 const rel = r => { const m = mon.getBoundingClientRect(); return { x: r.left - m.left, y: r.top - m.top, w: r.width, h: r.height }; };
 const shelfAt = it => { const r = rel(it.el.getBoundingClientRect()); return { x: r.x, y: r.y + 2, w: it.el.offsetWidth - 10, h: it.el.offsetHeight - 4 }; };
@@ -1086,7 +1115,7 @@ async function eject(i, ok, snd) {
 function settle(snd) { // the one place that defines "tape is in and playing"
   busy = false; loaded = sel; anims.forEach(a => a.cancel()); anims = []; flyL.innerHTML = '';
   items.forEach((x, k) => x.el.classList.toggle('out', k === loaded)); seat(loaded);
-  slot.classList.remove('open'); $('#vcr').classList.add('in'); monB.classList.remove('on'); osd('PLAY ▶');
+  slot.classList.remove('open'); $('#vcr').classList.add('in'); monB.classList.remove('on'); const yt = !!items[loaded].yt; osd(yt ? '▶ PLAY' : 'COMING SOON', false, yt);
   try { monV.currentTime = 0; } catch (e) {}
   if (workVis) monV.play().catch(() => {}); if (snd) sfx.stat(0.22); burst(monS, 220, () => ready);
 }
@@ -1131,7 +1160,7 @@ items.forEach((it, i) => {
   it.el.addEventListener('keydown', e => { const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (d) { e.preventDefault(); items[(i + d + items.length) % items.length].el.focus(); } });
 });
 $('#monHit').onclick = e => openFilm(items[sel], e.currentTarget);
-$('#deckW').onclick = e => openFilm(items[sel], e.currentTarget);
+vfd.onclick = e => openFilm(items[sel], e.currentTarget);
 new IntersectionObserver(es => {
   workVis = es[0].isIntersecting;
   if (!workVis) finish();
