@@ -413,7 +413,12 @@ footer{border-top:1px solid var(--line)}
 .phone:hover,.phone:focus-visible{transform:rotate(0) scale(1.03);box-shadow:0 0 0 1px var(--cy),0 14px 34px rgba(0,0,0,.7)}
 .card .phone video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .phone span{position:absolute;left:50%;bottom:8px;transform:translateX(-50%);padding:4px 9px;background:var(--cy);color:var(--ink);font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+/* the row may shrink below the iframe's default size, so the popup always fits the window */
+#lb{grid-template-rows:minmax(0,1fr);grid-template-columns:minmax(0,1fr)}
+.lb-in{min-width:0;min-height:0}
+.lb-in iframe{position:absolute;inset:0}
 #lb.game .lb-in{aspect-ratio:390/780}
+@media(max-width:520px){#lb.game .lb-in{aspect-ratio:auto;width:100%;height:100%}}
 #deckW:disabled{background:transparent;color:var(--dim);border-color:var(--line);cursor:default}
 #monHit:disabled{display:none}
 @media(max-width:1000px){.phone{height:auto;width:min(calc(100% - 18px),140px);max-height:none;border-width:2px;border-radius:12px}}
