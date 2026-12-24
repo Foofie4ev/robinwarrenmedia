@@ -529,7 +529,6 @@ button.vfd{text-align:left;cursor:default;opacity:1;border:0}
 /* awards line: gold, and visible at every size */
 .deck .k{white-space:nowrap}
 .deck .k.won{color:#ffd23c;font-family:var(--disp);font-weight:600;font-stretch:100%;font-size:12px;letter-spacing:.07em}
-@media(max-width:1300px){.deck .k span{display:none}}
 @media(max-height:700px) and (min-width:901px){.mon .deck .k{display:block;font-size:10px;margin-bottom:2px}.mon{--dk:141px}}
 @media(max-width:900px){.mon .deck .k{display:block;font-family:var(--disp);font-weight:600;font-stretch:88%;font-size:10.5px;letter-spacing:.05em;line-height:1.2;margin-bottom:2px}.mon{--dk:127px}}
 @media(max-width:460px){.mon .deck .k{font-size:clamp(9px,2.6vw,10.5px);font-stretch:78%;letter-spacing:.03em}}
@@ -1038,7 +1037,7 @@ const PROG = [
     ['Baseline Bounce — Mixed Doubles', 'mv-2-landscape', 'DZbV_RNqq1E'],
     ['The Green Lexicon', 'mv-3-landscape', 'HgpOTLP3y-4', 'Best Hip-Hop Video · Miller Tech Talk']]],
   ['Cinematic films', [
-    ['Rogue', 'cinema-1-landscape', 'FTOeNnJjzsY', 'Best AI Film · Stars International Film Festival', '+ Best AI Film, London Movie Awards'],
+    ['Rogue', 'cinema-1-landscape', 'FTOeNnJjzsY', '2× Best AI Film · Stars / Leyline Intl + London Movie Awards'],
     ['Dead Medium (Trailer)', 'deadmedium-landscape', 'QrnyPm_XF44'],
     ['Gold Vein (Concept)', 'cinema-2-landscape', 'KVex4DmKluY'],
     ['Operation Highjump (Teaser Trailer)', 'cinema-3-landscape', 'lJFgiNC-w3g']]],
@@ -1083,11 +1082,11 @@ const items = [], guide = $('#guide'), PER = 8;
 // shelf order, top to bottom. Anything not listed follows in the order above.
 const ORDER = ['Super Vicious — VLLNS', 'Rogue', 'Ready! Set! Death!', 'Dead Medium (Trailer)', 'Boss Level — VLLNS', 'The Green Lexicon', 'Slice Night', 'BIO-BRAWL: Fighting is the Future', 'Baseline Bounce — Mixed Doubles', 'Apocalypse Now!: War of The New Centurions', 'SLICE! The Tennis Card Game'];
 const rank = t => { const k = ORDER.indexOf(t); return k < 0 ? ORDER.length : k; };
-PROG.flatMap(([cat, list]) => list.map(x => [cat, ...x])).sort((a, b) => rank(a[1]) - rank(b[1])).forEach(([cat, title, file, yt, award, more]) => {
+PROG.flatMap(([cat, list]) => list.map(x => [cat, ...x])).sort((a, b) => rank(a[1]) - rank(b[1])).forEach(([cat, title, file, yt, award]) => {
   {
     const i = items.length, b = document.createElement('button'); b.className = 'row'; b.dataset.tag = TAG[cat];
     b.innerHTML = `<span class="n">2.${p2(i + 1)}</span><span class="t">${title}</span><span class="c">${award ? '<b>★</b> ' : ''}${TAG[cat]}</span>`; if (award) b.title = award;
-    guide.appendChild(b); items.push({ title, cat, file, yt, award, more, el: b, tall: file.includes('portrait') });
+    guide.appendChild(b); items.push({ title, cat, file, yt, award, el: b, tall: file.includes('portrait') });
   }
 });
 const monV = $('#monV'), monS = $('#monS'), monB = $('#monB'), mon = $('.mon'), slot = $('#slot'), slotSp = $('#slotSp'), flyL = $('#flyL'), vfd = $('#vfd');
@@ -1097,7 +1096,7 @@ function cue(i) {
   sel = i; const it = items[i];
   items.forEach((x, k) => { x.el.classList.toggle('on', k === i); x.el.setAttribute('aria-current', k === i); });
   $('#monCh').textContent = `CH 2.${p2(i + 1)}`; $('#monCat').textContent = it.cat.toUpperCase();
-  $('#deckK').innerHTML = it.award ? `★ ${it.award}${it.more ? `<span> ${it.more}</span>` : ''}` : it.cat; $('#deckK').classList.toggle('won', !!it.award); $('#deckT').textContent = it.title; $('#deckB').textContent = TEASE[it.title] || '';
+  $('#deckK').innerHTML = it.award ? `★ ${it.award}` : it.cat; $('#deckK').classList.toggle('won', !!it.award); $('#deckT').textContent = it.title; $('#deckB').textContent = TEASE[it.title] || '';
   $('#monHit').disabled = !it.yt; $('#monHit').setAttribute('aria-label', 'Play ' + it.title);
   if (guide.scrollHeight > guide.clientHeight + 2) { const r = it.el; if (r.offsetTop < guide.scrollTop - 2 || r.offsetTop + r.offsetHeight > guide.scrollTop + guide.clientHeight + 2) guide.scrollTop = items[Math.floor(i / PER) * PER].el.offsetTop; }
   ready = false; monV.src = `${V}${it.file}.mp4`; monV.play().catch(() => {});
@@ -1312,8 +1311,12 @@ const PADS = [
   ['K', 'Tape', () => tone({ f: 520, f2: 28, type: 'sawtooth', t: 0.7, v: 0.2, lp: 1500 })]
 ];
 const padEls = {}, scope = $('#scope'), note = $('#labNote');
+// iOS only unlocks audio on release, and suspends it after a lock or app switch: wake it on any touch
+['pointerup', 'click'].forEach(n => document.addEventListener(n, () => { if (AX.on && AX.ctx.state !== 'running') AX.ctx.resume(); }));
 const say = h => { note.innerHTML = h; };
-function ensureSound() { if (!AX.on) { setSound(true); say('<b>Sound switched on</b> for the lab. Mute it in the top bar.'); } }
+function ensureSound() {
+  if (AX.ctx && AX.ctx.state !== 'running') AX.ctx.resume();
+  if (!AX.on) { setSound(true); say('<b>Sound switched on</b> for the lab. Mute it in the top bar.'); } }
 function padLight(k) { const e = padEls[k].el; e.classList.add('dn'); setTimeout(() => e.classList.remove('dn'), 110); }
 function hitPad(k) {
   const p = padEls[k]; if (!p) return; ensureSound(); if (!AX.ctx) return; recPad(k); p.fn(); padLight(k);
