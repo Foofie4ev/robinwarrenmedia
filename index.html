@@ -278,7 +278,7 @@ body.live .name .c{transform:none}
 .lpM i{position:absolute;height:3px;min-width:6px;background:var(--cy)}
 .lpM i:nth-child(n).b{background:var(--rec)}
 #lpH{position:absolute;top:0;bottom:0;left:0;width:100%;border-left:2px solid var(--paper);opacity:0;pointer-events:none}
-.looper[data-st=play] #lpH,.looper[data-st=over] #lpH{opacity:1}
+.looper[data-st=play] #lpH,.looper[data-st=over] #lpH,.looper[data-st=rec].fix #lpH{opacity:1}
 .looper[data-st=rec] .lpS,.looper[data-st=over] .lpS{border-color:var(--rec)}
 .looper[data-st=armed] .lpS span,.looper[data-st=rec] .lpS span,.looper[data-st=over] .lpS span{color:var(--rec)}
 .tp{min-height:44px;padding:0 6px;background:var(--panel2);border:1px solid var(--line);color:var(--paper);font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;touch-action:manipulation;transition:background 100ms,border-color 100ms}
@@ -289,6 +289,16 @@ body.live .name .c{transform:none}
 .looper[data-st=armed] .tp.rec i{animation:blk 400ms steps(2) infinite}
 .looper[data-st=rec] .tp.rec,.looper[data-st=over] .tp.rec{background:var(--rec);color:var(--ink)}
 .looper[data-st=rec] .tp.rec i,.looper[data-st=over] .tp.rec i{background:var(--ink);border-radius:0}
+.tp.set{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0}
+.tp.set small{font-size:9px;letter-spacing:.08em;color:var(--dim);line-height:1}
+.tp.set b{font-family:var(--osd);font-weight:400;font-size:19px;line-height:1;letter-spacing:.02em;color:var(--cy)}
+.tp.set[aria-disabled=true] b{color:inherit}
+.tp.set input{width:100%;min-width:0;padding:0;border:0;background:none;color:var(--cy);font-family:var(--osd);font-size:19px;line-height:1;height:19px;text-align:center;appearance:textfield;-moz-appearance:textfield;border-radius:0}
+.tp.set input::-webkit-inner-spin-button,.tp.set input::-webkit-outer-spin-button{appearance:none;margin:0}
+.tp.set input:disabled{color:var(--dim);opacity:1;-webkit-text-fill-color:var(--dim)}
+.tp.set input:focus{outline:none}
+#lpBL:focus-within{outline:2px solid var(--cy);outline-offset:2px}
+.lpS.grid::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(236,235,228,.28) 0 1px,transparent 1px var(--bar))}
 #labNote{min-height:1.5em}
 @media(min-width:901px){.lab .pad{aspect-ratio:1.5}.lab .scope{min-height:300px}}
 @media(min-width:901px) and (max-height:700px){.lab .pad{aspect-ratio:1.9}.padbox{gap:12px}}
@@ -380,7 +390,7 @@ footer{border-top:1px solid var(--line)}
 .scope{min-height:min(340px,46svh)}
 @media(max-width:900px){.lab{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px}.scope{min-height:min(260px,52svh)}.pads{gap:5px}.pad{aspect-ratio:auto;min-height:40px;padding:6px}.pad b{font-size:18px}.pad span{font-size:8px;letter-spacing:.06em}.padbox{gap:8px}.padbox p{font-size:11px;line-height:1.45}}
 @media(max-width:900px){.looper{gap:5px}.tp{font-size:10px;letter-spacing:.02em;padding:0 3px}.tp.rec{gap:6px}}
-@media(max-width:460px){.lab{grid-template-columns:1fr}.scope{min-height:min(200px,30svh)}.tp{font-size:12px}#labNote{min-height:1.45em}}
+@media(max-width:460px){.lab{grid-template-columns:1fr}.scope{min-height:min(170px,24svh)}.tp{font-size:12px}#labNote{min-height:1.45em}}
 @media(max-height:560px){.padbox p:not(#labNote){display:none}}
 /* about / contact */
 .about .say{font-size:clamp(15px,min(3.4vw,6.5svh),48px)}
@@ -714,8 +724,8 @@ type ............... variable, reacts to cursor
     <div class="chain">
       <div class="wire" aria-hidden="true"><i></i></div>
       <div class="mod" data-rv style="--d:0"><span class="led"></span><div class="s">IN 01</div><h3>Sound</h3><p>The track, the rhythm and the silence come first. The edit is mapped to the beat before a frame exists.</p><ul><li>Suno</li><li>ElevenLabs</li><li>Pro Tools</li></ul></div>
-      <div class="mod" data-rv style="--d:1"><span class="led"></span><div class="s">IN 02</div><h3>Image</h3><p>Characters, worlds and style frames are designed and locked for consistency.</p><ul><li>Midjourney</li><li>Adobe Photoshop</li></ul></div>
-      <div class="mod" data-rv style="--d:2"><span class="led"></span><div class="s">IN 03</div><h3>Motion</h3><p>Shots are generated, directed and re-rolled until the performance reads.</p><ul><li>Seedance 2.0</li><li>Veo 3</li><li>Kling</li><li>Runway</li></ul></div>
+      <div class="mod" data-rv style="--d:1"><span class="led"></span><div class="s">IN 02</div><h3>Image</h3><p>Characters, worlds and style frames are designed and locked for consistency.</p><ul><li>Midjourney</li><li>Nano Banana</li><li>ChatGPT</li><li>Seedream</li><li>Adobe Photoshop</li></ul></div>
+      <div class="mod" data-rv style="--d:2"><span class="led"></span><div class="s">IN 03</div><h3>Motion</h3><p>Shots are generated, directed and re-rolled until the performance reads.</p><ul><li>Seedance 2.5 / 2.6</li><li>HappyWan</li><li>Veo 3</li><li>Kling</li><li>Runway</li></ul></div>
       <div class="mod" data-rv style="--d:3"><span class="led"></span><div class="s">IN 04</div><h3>Cut</h3><p>Kinetic editing where every beat triggers a visual change, plus titles and type in motion.</p><ul><li>Adobe Premiere</li><li>DaVinci Resolve</li><li>CapCut</li></ul></div>
       <div class="mod" data-rv style="--d:4"><span class="led"></span><div class="s">OUT</div><h3>Mix</h3><p>Sound design and final mix to a film and TV standard. This is where it starts to feel real.</p><ul><li>Pro Tools</li></ul></div>
     </div>
@@ -745,6 +755,10 @@ type ............... variable, reacts to cursor
           <button class="tp" id="lpP" aria-disabled="true">Play</button>
           <button class="tp" id="lpU" aria-disabled="true">Undo</button>
           <button class="tp" id="lpC" aria-disabled="true">Clear</button>
+          <button class="tp set" id="lpL"><small>Length</small><b>Free</b></button>
+          <label class="tp set" id="lpBL"><small>BPM</small><input id="lpB" type="number" inputmode="numeric" min="60" max="180" step="1" placeholder="–" disabled></label>
+          <button class="tp set" id="lpQ"><small>Quantize</small><b>Off</b></button>
+          <button class="tp set" id="lpX" aria-disabled="true"><small>Extend</small><b>×2</b></button>
         </div>
         <p id="labNote" role="status">Press <b>REC</b>, then play. Press it again and it loops.</p>
         <p class="keys" data-rv><b>Keys</b> <kbd>A</kbd> <kbd>S</kbd> <kbd>D</kbd> <kbd>F</kbd> <kbd>G</kbd> <kbd>H</kbd> <kbd>J</kbd> <kbd>K</kbd> play the pads, <kbd>R</kbd> records. No samples: every sound is synthesized as you press.</p>
@@ -1080,7 +1094,7 @@ const TEASE = {
 const TAG = { 'Music videos': 'MV', 'Cinematic films': 'FILM', 'Anime': 'ANIME', 'Social / commercial': 'SOCIAL', 'Motion graphics': 'MOTION' };
 const items = [], guide = $('#guide'), PER = 8;
 // shelf order, top to bottom. Anything not listed follows in the order above.
-const ORDER = ['Super Vicious — VLLNS', 'Rogue', 'Ready! Set! Death!', 'Dead Medium (Trailer)', 'Boss Level — VLLNS', 'The Green Lexicon', 'Slice Night', 'BIO-BRAWL: Fighting is the Future', 'Baseline Bounce — Mixed Doubles', 'Apocalypse Now!: War of The New Centurions', 'SLICE! The Tennis Card Game'];
+const ORDER = ['Super Vicious — VLLNS', 'Rogue', 'Ready! Set! Death!', 'Dead Medium (Trailer)', 'Boss Level — VLLNS', 'The Green Lexicon', 'Slice Night', 'Operation Highjump (Teaser Trailer)', 'BIO-BRAWL: Fighting is the Future', 'Baseline Bounce — Mixed Doubles', 'Apocalypse Now!: War of The New Centurions', 'SLICE! The Tennis Card Game'];
 const rank = t => { const k = ORDER.indexOf(t); return k < 0 ? ORDER.length : k; };
 PROG.flatMap(([cat, list]) => list.map(x => [cat, ...x])).sort((a, b) => rank(a[1]) - rank(b[1])).forEach(([cat, title, file, yt, award]) => {
   {
@@ -1361,34 +1375,47 @@ function thEnd() { if (!th) return; recRelease(); th.end(AX.ctx.currentTime); th
 /* ---------- loop recorder ----------
    Records what was played, not audio: pad hits and scope gestures with their times. Playback re-performs
    them on the audio clock, scheduled slightly ahead, so timing doesn't depend on timers or frame rate. */
-const LOOK = 0.12, MAXLEN = 20, MAXLAY = 8;
-const LP = { st: 'idle', len: 0, t0: 0, hor: 0, layers: [], cur: null, g: null, run: 0, iv: 0 }; // st: idle armed rec play over stop
-const lpBox = $('#looper'), lpNow = () => AX.ctx.currentTime, lpClk = () => LP.st === 'rec' ? performance.now() / 1000 : lpNow(), lpIsRec = () => LP.st === 'rec' || LP.st === 'over';
-// lpClk: the first take is timed on the system clock, because a sound card that is still waking up holds currentTime at 0
-// when overdubbing, line a hit up with what was heard, not with what was scheduled
-const lpLat = () => LP.st === 'over' ? Math.min(0.3, AX.ctx.outputLatency || 0) : 0;
-const lpPos = t => LP.st === 'rec' ? t - LP.t0 : (((t - lpLat() - LP.t0) % LP.len) + LP.len) % LP.len;
+const LOOK = 0.12, MAXLEN = 20, MAXLAY = 8, MAXEXT = 64.5;
+// st: idle armed rec play over stop. bars: 0 = free length, else the first take is played to a click and closes itself.
+// q: 0 off, 8 or 16. Quantize only moves playback, so it can be switched on, changed or taken off at any time.
+// ops: what Undo reverses, 'L' a layer, 'X' an extend; xs: how many extends deep the loop is
+const LP = { st: 'idle', len: 0, t0: 0, hor: 0, layers: [], cur: null, g: null, run: 0, iv: 0, bars: 0, bpm: 100, beat: 0, q: 0, ops: [], xs: 0, c0: 0, ci: 0, cb: null };
+const lpBox = $('#looper'), lpNow = () => AX.ctx.currentTime, lpIsRec = () => LP.st === 'rec' || LP.st === 'over';
+// lpClk: a free first take is timed on the system clock, because a sound card that is still waking up holds currentTime at 0
+const lpClk = () => LP.st === 'rec' && !LP.bars ? performance.now() / 1000 : lpNow();
+// when playing along to a click or a loop, line a hit up with what was heard, not with what was scheduled
+const lpLat = () => LP.st === 'over' || LP.bars && (LP.st === 'armed' || LP.st === 'rec') ? Math.min(0.3, AX.ctx.outputLatency || 0) : 0;
+const lpWrap = x => ((x % LP.len) + LP.len) % LP.len;
+const lpPos = t => LP.st === 'rec' ? t - lpLat() - LP.t0 : lpWrap(t - lpLat() - LP.t0);
+const lpT = e => { if (!LP.q || !LP.beat) return e.t; const g = LP.beat * 4 / LP.q; return Math.round(e.t / g) * g; };
+const lpBarTxt = () => { const b = LP.len / LP.beat / 4; return b >= 1 ? `${Math.round(b)} BAR${b >= 1.5 ? 'S' : ''}` : `${Math.round(b * 4)} BEAT${b > 0.3 ? 'S' : ''}`; };
 function lpSet(st) {
-  LP.st = st; lpBox.dataset.st = st; const n = LP.layers.length, live = st === 'play' || st === 'over';
-  $('#lpR span').textContent = { idle: 'Rec', armed: 'Armed', rec: 'Loop it', play: 'Add layer', over: 'Done', stop: 'Add layer' }[st];
-  $('#lpP').textContent = live ? 'Stop' : 'Play'; $('#lpP').setAttribute('aria-disabled', !n || st === 'rec');
-  $('#lpU').setAttribute('aria-disabled', !n || st === 'rec'); $('#lpC').setAttribute('aria-disabled', !n);
-  const on = lpIsRec() || st === 'play'; if (on && !LP.iv) { LP.iv = setInterval(lpTick, 25); requestAnimationFrame(lpDraw); } else if (!on && LP.iv) { clearInterval(LP.iv); LP.iv = 0; }
+  LP.st = st; lpBox.dataset.st = st; lpBox.classList.toggle('fix', !!LP.bars); const n = LP.layers.length, live = st === 'play' || st === 'over', off = (id, v) => $(id).setAttribute('aria-disabled', !!v);
+  $('#lpR span').textContent = { idle: 'Rec', armed: 'Armed', rec: LP.bars ? 'Done' : 'Loop it', play: 'Add layer', over: 'Done', stop: 'Add layer' }[st];
+  $('#lpP').textContent = live ? 'Stop' : 'Play'; off('#lpP', !n || st === 'rec'); off('#lpU', !n || st === 'rec'); off('#lpC', !n);
+  const held = st !== 'idle', looped = n && st !== 'rec'; // length and tempo belong to the next new loop, so they lock while there is one
+  off('#lpL', held); $('#lpL b').textContent = looped && (LP.bars || LP.q) ? lpBarTxt() : LP.bars ? `${LP.bars} BARS` : 'Free';
+  const bi = $('#lpB'); bi.disabled = held || !LP.bars; bi.value = looped ? Math.round(60 / LP.beat) : LP.bars ? LP.bpm : '';
+  $('#lpQ b').textContent = LP.q ? `1/${LP.q}` : 'Off'; off('#lpX', !(st === 'play' || st === 'stop') || !n || LP.len * 2 > MAXEXT);
+  $('.lpS').classList.toggle('grid', !!LP.len && !!(LP.bars || LP.q)); if (LP.len) $('.lpS').style.setProperty('--bar', LP.beat * 4 / LP.len * 100 + '%');
+  if (LP.cb && !(LP.bars && (st === 'armed' || st === 'rec'))) { lpMute(LP.clk); LP.cb = null; }
+  const on = lpIsRec() || st === 'play' || st === 'armed' && LP.bars; if (on && !LP.iv) { LP.iv = setInterval(lpTick, 25); requestAnimationFrame(lpDraw); } else if (!on && LP.iv) { clearInterval(LP.iv); LP.iv = 0; }
   lpText(); lpMarks();
 }
 function lpText() {
-  const n = LP.layers.length, lay = `${n} LAYER${n === 1 ? '' : 'S'}`;
-  $('#lpT').textContent = { idle: 'READY', armed: 'ARMED · PLAY SOMETHING', rec: LP.st === 'rec' ? `REC ${(lpClk() - LP.t0).toFixed(1)}S` : '', play: `LOOP ${LP.len.toFixed(1)}S · ${lay}`, over: `RECORDING LAYER ${n}`, stop: `STOPPED · ${lay}` }[LP.st];
+  const n = LP.layers.length, lay = `${n} LAYER${n === 1 ? '' : 'S'}`, st = LP.st;
+  $('#lpT').textContent = st === 'idle' ? 'READY' : st === 'armed' ? 'ARMED · PLAY SOMETHING' : st === 'over' ? `RECORDING LAYER ${n}` : st === 'stop' ? `STOPPED · ${lay}`
+    : st === 'play' ? `LOOP ${LP.len.toFixed(1)}S · ${lay}` : LP.bars ? `REC · BAR ${Math.min(LP.bars, Math.max(1, Math.floor((lpNow() - LP.t0) / LP.beat / 4) + 1))} OF ${LP.bars}` : `REC ${(lpClk() - LP.t0).toFixed(1)}S`;
 }
 function lpMarks() {
   if (!LP.len) { $('#lpM').innerHTML = ''; return; }
   $('#lpM').innerHTML = LP.layers.map((l, i) => l.ev.map(e => {
-    const x = e.t / LP.len * 100, w = e.p ? e.d / LP.len * 100 : 0, bar = (a, b) => `<i class="${l === LP.cur ? 'b' : ''}" style="left:${a}%;width:${b}%;top:${i % 4 * 4}px"></i>`;
+    const x = lpWrap(lpT(e)) / LP.len * 100, w = e.p ? e.d / LP.len * 100 : 0, bar = (a, b) => `<i class="${l === LP.cur ? 'b' : ''}" style="left:${a}%;width:${b}%;top:${i % 4 * 4}px"></i>`;
     return bar(x, w) + (x + w > 100 ? bar(0, x + w - 100) : '');
   }).join('')).join('');
 }
 function lpDraw() {
-  if (!LP.iv) return; if (LP.st === 'rec') lpText(); else $('#lpH').style.transform = `translateX(${lpPos(lpNow()) / LP.len * 100}%)`;
+  if (!LP.iv) return; if (LP.st === 'rec') lpText(); if (LP.len && LP.st !== 'armed') $('#lpH').style.transform = `translateX(${lpWrap(lpNow() - lpLat() - LP.t0) / LP.len * 100}%)`;
   requestAnimationFrame(lpDraw);
 }
 function lpMute(l) { const b = l.bus; if (!b) return; l.bus = null; b.gain.setTargetAtTime(0, lpNow(), 0.015); setTimeout(() => b.disconnect(), 200); }
@@ -1400,48 +1427,78 @@ function lpFire(l, e, at) {
     const run = LP.run; setTimeout(() => { if (run === LP.run && LP.layers.includes(l)) { padLight(e.k); flash = Math.max(flash, 0.35); } }, (at - now) * 1000);
   } else { const v = thVoice(l.bus, at); e.p.forEach(([dt, x, y]) => v.to(x, y, at + dt)); v.end(at + e.d); }
 }
+function lpClick(now) { // metronome for a fixed-length first take
+  const rec = LP.st === 'rec'; if (!LP.cb) { LP.cb = AX.ctx.createGain(); LP.cb.connect(AX.master); LP.clk = { bus: LP.cb }; }
+  for (let at; (at = LP.c0 + LP.ci * LP.beat) < now + LOOK; LP.ci++) {
+    if (at < now - 0.02 || rec && at > LP.t0 + LP.len - 0.01) continue; const one = rec && Math.round((at - LP.t0) / LP.beat) % 4 === 0;
+    AX.at = Math.max(at, now); AX.out = LP.cb; try { tone({ f: one ? 1760 : 1180, t: 0.03, v: one ? 0.2 : 0.13, type: 'square' }); } finally { AX.at = AX.out = null; }
+  }
+}
 function lpTick() {
-  const now = lpNow();
-  if (LP.st === 'rec') { if (lpClk() - LP.t0 >= MAXLEN) { lpClose(); say('<b>20 seconds is the limit</b>, so it looped there. Add a layer on top.'); } return; }
+  const now = lpNow(), rec = LP.st === 'rec';
+  if (LP.bars && (rec || LP.st === 'armed')) lpClick(now); if (LP.st === 'armed') return;
+  if (rec && !LP.bars) { if (lpClk() - LP.t0 >= MAXLEN) { lpClose(); say('<b>20 seconds is the limit</b>, so it looped there. Add a layer on top.'); } return; }
   if (LP.g && now - LP.g.s >= LP.len - 0.2 - LP.g.lat) recRelease(); // a held note can't outlast the loop
   const h = now + LOOK;
-  LP.layers.forEach(l => l.ev.forEach(e => {
-    for (let at = LP.t0 + e.t + Math.ceil((LP.hor - LP.t0 - e.t) / LP.len - 1e-6) * LP.len; at < h; at += LP.len)
-      if (at > now - 0.06 && at - e.last > 0.01) { e.last = at; lpFire(l, e, at); }
-  }));
-  LP.hor = h;
+  LP.layers.forEach(l => { const hit = {}; l.ev.forEach(e => {
+    const t = lpT(e);
+    for (let at = LP.t0 + t + Math.ceil((LP.hor - LP.t0 - t) / LP.len - 1e-6) * LP.len; at < h; at += LP.len)
+      if (at > now - 0.06 && at - e.last > LP.len * 0.5 / 2 ** LP.xs) { // half the original loop: a hit moved by quantize can't sound twice in one pass
+        e.last = at; const id = e.k + Math.round(at * 1000); if (e.k && hit[id]) continue; hit[id] = 1; lpFire(l, e, at);
+      }
+  }); });
+  LP.hor = Math.max(LP.hor, h); // during a fixed take hor waits at the end of the loop, so the first repeat is already lined up
+  if (rec && now >= LP.t0 + LP.len) lpTaken();
 }
-function lpAdd(e) { e.last = -1; LP.cur.ev.push(e); if (LP.st === 'over') lpMarks(); }
-function lpBegin() { LP.t0 = performance.now() / 1000; LP.len = 0; LP.cur = { ev: [] }; lpSet('rec'); say('Recording. Press <b>LOOP IT</b> on the beat to close the loop.'); }
-function recPad(k) { if (LP.st === 'armed') lpBegin(); if (lpIsRec()) lpAdd({ t: Math.max(0, lpPos(lpClk())), k }); }
+function lpAdd(e) { e.last ??= lpNow(); LP.cur.ev.push(e); if (LP.len) lpMarks(); }
+function lpBegin() {
+  LP.cur = { ev: [] }; LP.ops = ['L']; LP.xs = 0; LP.run++;
+  if (LP.bars) { // the click nearest the first hit becomes beat one
+    LP.t0 = LP.c0 + Math.round((lpNow() - lpLat() - LP.c0) / LP.beat) * LP.beat; LP.len = LP.bars * 4 * LP.beat; LP.hor = LP.t0 + LP.len - LP.beat / 2; /* a first hit just ahead of the beat repeats there too */ LP.layers = [LP.cur];
+    lpSet('rec'); say(`Recording ${LP.bars} bars. It loops by itself at the end.`);
+  } else { LP.t0 = performance.now() / 1000; LP.len = 0; lpSet('rec'); say('Recording. Press <b>LOOP IT</b> on the beat to close the loop.'); }
+}
+function lpTaken() { recRelease(); LP.cur = null; lpSet('play'); say('Looping. <b>ADD LAYER</b> records on top, <b>EXTEND</b> doubles the length.'); }
+function recPad(k) { if (LP.st === 'armed') lpBegin(); if (lpIsRec()) lpAdd({ t: lpPos(lpClk()), k }); }
 function recHold() { if (LP.st === 'armed') lpBegin(); const t = lpClk(); if (th && lpIsRec()) LP.g = { t: lpPos(t), s: t, lat: lpLat(), p: [[0, tx, ty]] }; }
 function recMove() { const g = LP.g; if (!g) return; const d = lpClk() - g.s; if (d - g.p[g.p.length - 1][0] >= 0.02) g.p.push([d, tx, ty]); }
-function recRelease() { const g = LP.g; if (!g) return; LP.g = null; lpAdd({ t: g.t, p: g.p, d: Math.max(0.04, lpClk() - g.s) }); }
+function recRelease() { const g = LP.g; if (!g) return; LP.g = null; lpAdd({ t: g.t, p: g.p, last: g.s, d: Math.max(0.04, lpClk() - g.s) }); }
+// a free take has no tempo, so read one from it: the loop is 1, 2, 4, 8... beats long, whichever lands between 75 and 150 BPM
+function lpTempo() { LP.beat = LP.len / 2 ** Math.floor(Math.log2(150 * LP.len / 60)); }
 function lpClose() {
-  recRelease(); const d = lpClk() - LP.t0; LP.len = Math.max(0.5, d); LP.t0 = lpNow() - d; LP.layers = [LP.cur]; LP.cur = null; LP.hor = LP.t0 + LP.len; LP.run++;
-  lpSet('play'); lpTick(); say('Looping. <b>ADD LAYER</b> records on top of it.');
+  recRelease(); const d = lpClk() - LP.t0; LP.len = Math.max(0.5, d); LP.t0 = lpNow() - d; lpTempo(); LP.cur.ev.forEach(e => { e.last = LP.t0 + e.t; });
+  LP.layers = [LP.cur]; LP.hor = LP.t0 + LP.len; LP.run++; lpTaken(); lpTick();
 }
-function lpPlay() { ensureSound(); LP.run++; LP.t0 = LP.hor = lpNow() + 0.05; LP.layers.forEach(l => l.ev.forEach(e => { e.last = -1; })); lpSet('play'); say('Looping. <b>ADD LAYER</b> records on top of it.'); }
-function lpEndOver() { recRelease(); const l = LP.cur; LP.cur = null; if (l && !l.ev.length) LP.layers.pop(); }
+function lpPlay() { ensureSound(); LP.run++; LP.t0 = LP.hor = lpNow() + 0.05; LP.layers.forEach(l => l.ev.forEach(e => { e.last = -1e3; })); lpSet('play'); say('Looping. <b>ADD LAYER</b> records on top of it.'); }
+function lpEndOver() { recRelease(); const l = LP.cur; LP.cur = null; if (l && !l.ev.length) { LP.layers.pop(); LP.ops.pop(); } }
 function lpStop() { // stops the sound, keeps the layers
-  if (LP.st === 'armed') { lpSet(LP.layers.length ? 'stop' : 'idle'); return; }
-  if (LP.st === 'rec') { recRelease(); LP.len = Math.max(0.5, lpClk() - LP.t0); LP.layers = [LP.cur]; LP.cur = null; } else if (LP.st === 'over') lpEndOver(); else if (LP.st !== 'play') return;
+  if (LP.st === 'armed') { lpSet('idle'); return; }
+  if (LP.st === 'rec') { recRelease(); if (!LP.bars) { LP.len = Math.max(0.5, lpClk() - LP.t0); lpTempo(); } LP.layers = [LP.cur]; LP.cur = null; } else if (LP.st === 'over') lpEndOver(); else if (LP.st !== 'play') return;
   LP.run++; LP.layers.forEach(lpMute); lpSet('stop'); say('Stopped. Your loop is still here: press <b>PLAY</b>.');
 }
-function lpClear() { LP.g = LP.cur = null; LP.run++; LP.layers.forEach(lpMute); LP.layers = []; LP.len = 0; lpSet('idle'); say('Cleared. Press <b>REC</b>, then play.'); }
+function lpClear() { LP.g = LP.cur = null; LP.run++; LP.layers.forEach(lpMute); LP.layers = []; LP.ops = []; LP.len = 0; lpSet('idle'); say('Cleared. Press <b>REC</b>, then play.'); }
 function lpUndo() {
-  if (!LP.layers.length || LP.st === 'rec') return; if (LP.layers.length === 1) { lpClear(); return; }
-  LP.g = LP.cur = null; lpMute(LP.layers.pop()); lpSet(LP.st === 'stop' ? 'stop' : 'play'); say('Last layer removed.');
+  if (!LP.layers.length || LP.st === 'rec') return; const x = LP.ops[LP.ops.length - 1] === 'X', st = LP.st === 'stop' ? 'stop' : 'play';
+  if (x) { LP.ops.pop(); LP.len /= 2; LP.layers.forEach(l => { l.ev = l.ev.filter(e => e.x !== LP.xs); }); LP.xs--; lpSet(st); say('Extend undone.'); return; }
+  if (LP.layers.length === 1) { lpClear(); return; }
+  LP.g = LP.cur = null; LP.ops.pop(); lpMute(LP.layers.pop()); lpSet(st); say('Last layer removed.');
+}
+function lpExtend() { // copy the loop onto the end of itself; both halves are the same, so playback doesn't skip
+  LP.ops.push('X'); LP.xs++; LP.layers.forEach(l => { l.ev = l.ev.concat(l.ev.map(e => ({ ...e, t: e.t + LP.len, x: LP.xs, last: e.last }))); });
+  LP.len *= 2; lpSet(LP.st); say(`Copied. The loop is now ${LP.bars || LP.q ? lpBarTxt().toLowerCase() : LP.len.toFixed(1) + ' seconds'}. <b>ADD LAYER</b> to change it up.`);
 }
 function lpRec() {
   ensureSound(); if (!AX.ctx) return;
-  if (LP.st === 'rec') lpClose();
+  if (LP.st === 'rec') { if (LP.bars) lpTaken(); else lpClose(); }
   else if (LP.st === 'over') { lpEndOver(); lpSet('play'); say('Looping. <b>ADD LAYER</b> records on top of it.'); }
   else if (LP.st === 'armed') { lpSet('idle'); say('Press <b>REC</b>, then play. Press it again and it loops.'); }
-  else if (LP.st === 'idle') { lpSet('armed'); say('Armed. Recording starts on your <b>first hit</b>.'); if (th) recHold(); }
+  else if (LP.st === 'idle') {
+    if (LP.bars) { LP.beat = 60 / LP.bpm; LP.c0 = lpNow() + 0.15; LP.ci = 0; }
+    lpSet('armed'); say(LP.bars ? 'Listen to the click, then play. Your <b>first hit</b> is beat one.' : 'Armed. Recording starts on your <b>first hit</b>.'); if (th && !LP.bars) recHold();
+  }
   else {
     if (LP.layers.length >= MAXLAY) { say(`<b>${MAXLAY} layers is the limit.</b> Undo one to add another.`); return; }
-    if (LP.st === 'stop') lpPlay(); LP.cur = { ev: [] }; LP.layers.push(LP.cur); lpSet('over'); say('Play along. Press <b>DONE</b> when the layer is finished.'); recHold();
+    if (LP.st === 'stop') lpPlay(); LP.cur = { ev: [] }; LP.layers.push(LP.cur); LP.ops.push('L'); lpSet('over'); say('Play along. Press <b>DONE</b> when the layer is finished.'); recHold();
   }
 }
 // REC acts on press, not release, so the loop closes exactly when you hit it
@@ -1452,7 +1509,12 @@ lpR.addEventListener('click', () => { if (!lpDn && performance.now() - lpUp > 60
 lpR.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (!e.repeat) lpRec(); } });
 lpR.addEventListener('keyup', e => { if (e.key === ' ') e.preventDefault(); });
 const lpBtn = (id, fn) => { $(id).onclick = e => { if (e.currentTarget.getAttribute('aria-disabled') !== 'true') fn(); }; };
-lpBtn('#lpP', () => LP.st === 'play' || LP.st === 'over' ? lpStop() : lpPlay()); lpBtn('#lpU', lpUndo); lpBtn('#lpC', lpClear);
+lpBtn('#lpP', () => LP.st === 'play' || LP.st === 'over' ? lpStop() : lpPlay()); lpBtn('#lpU', lpUndo); lpBtn('#lpC', lpClear); lpBtn('#lpX', lpExtend);
+lpBtn('#lpL', () => { LP.bars = { 0: 4, 4: 8, 8: 0 }[LP.bars]; lpSet('idle'); say(LP.bars ? `<b>${LP.bars} bars</b> with a click at ${LP.bpm} BPM. Press <b>REC</b>.` : '<b>Free length.</b> The loop is as long as you play.'); });
+lpBtn('#lpQ', () => { LP.q = { 0: 8, 8: 16, 16: 0 }[LP.q]; lpSet(LP.st); say(LP.q ? `Quantize on: hits snap to the nearest <b>1/${LP.q} note</b>.` : 'Quantize off: back to exactly how you played it.'); });
+$('#lpB').addEventListener('change', e => { LP.bpm = Math.min(180, Math.max(60, Math.round(+e.target.value) || LP.bpm)); e.target.value = LP.bpm; });
+$('#lpB').addEventListener('input', e => { const v = +e.target.value; if (v >= 60 && v <= 180) LP.bpm = Math.round(v); }); // REC can be pressed before the field blurs
+$('#lpB').addEventListener('keydown', e => { if (e.key === 'Enter') e.target.blur(); });
 const lpAway = () => { thEnd(); lpStop(); };
 document.addEventListener('visibilitychange', () => { if (document.hidden) lpAway(); });
 new IntersectionObserver(es => { if (!es[es.length - 1].isIntersecting) lpAway(); }).observe($('.lab'));
@@ -1482,7 +1544,7 @@ function drawScope(now) {
 document.addEventListener('keydown', e => {
   if (e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.key === 'Escape') { closeFilm(); if (hero.classList.contains('reel')) { exitReel(); $('#reelOn').focus(); } return; }
-  if (!live || lb.classList.contains('on') || e.repeat) return;
+  if (!live || lb.classList.contains('on') || e.repeat || e.target.closest('input')) return;
   if (/^[1-6]$/.test(e.key)) { tune(+e.key); return; }
   const k = e.key.toUpperCase(); if (cur === 5 && k === 'R') { lpRec(); return; } if (cur === 5 && padEls[k] && !e.target.closest('.pad')) hitPad(k);
 });
