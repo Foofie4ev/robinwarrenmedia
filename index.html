@@ -1208,7 +1208,11 @@ new IntersectionObserver(es => {
 osd('NO TAPE'); monB.textContent = 'NO TAPE'; monB.classList.add('on');
 let crtVis = false; const free = () => crtVis && !userHas && !busy && live && !lb.classList.contains('on') && !document.hidden;
 new IntersectionObserver(es => { crtVis = es[0].isIntersecting; if (crtVis && loaded < 0) setTimeout(() => { if (crtVis && live && !busy && loaded < 0) loadTape(0, true); }, 600); }, { threshold: 0.5 }).observe($('.crt'));
-setInterval(() => { if (!RM && free() && loaded >= 0) loadTape((loaded + 1) % items.length, true); }, 12000);
+let shown = 0; // seconds the current tape has been playing; previews longer than 15s run to their end
+setInterval(() => {
+  if (busy) shown = 0; if (RM || !free() || loaded < 0 || monV.paused) return;
+  if ((shown += 0.5) >= (monV.duration > 15 ? monV.duration - 0.25 : 10)) { shown = 0; loadTape((loaded + 1) % items.length, true); }
+}, 500);
 
 /* ============================================================
    LIGHTBOX
