@@ -900,7 +900,6 @@ pull: () => { noise({ t: 0.16, v: 0.13, f: 1400, f2: 3200, q: 1 }); tone({ f: 15
   flap: () => { noise({ t: 0.035, v: 0.2, f: 2600, q: 1 }); tone({ f: 420, f2: 260, t: 0.04, v: 0.06, lp: 1600 }); },
   motor: (t = 0.34) => { tone({ f: 118, f2: 150, type: 'sawtooth', t, v: 0.06, lp: 620 }); noise({ t, v: 0.03, f: 900, q: 2 }); },
   key: () => { tone({ f: 170, f2: 80, t: 0.045, v: 0.2, lp: 1200 }); noise({ t: 0.03, v: 0.16, f: 2100, q: 0.8 }); },
-  whir: up => { tone({ f: up ? 230 : 200, f2: up ? 236 : 194, type: 'sawtooth', t: 0.3, v: 0.03, a: 0.05, lp: 900 }); noise({ t: 0.3, v: 0.035, f: 2600, q: 1.2 }); },
   clunk: () => { tone({ f: 92, f2: 48, t: 0.1, v: 0.24, lp: 800 }); noise({ t: 0.06, v: 0.26, f: 1500, q: 0.7 }); tone({ f: 160, f2: 210, type: 'sawtooth', t: 0.6, v: 0.025, lp: 500, when: 0.12 }); },
   off: () => { tone({ f: 600, f2: 30, type: 'sawtooth', t: 0.4, v: 0.14, lp: 1800 }); noise({ t: 0.12, v: 0.15, f: 2000 }); }
 };
@@ -1136,7 +1135,7 @@ function cue(i) {
 /* ---------- transport: rewind, pause, stop, fast forward ---------- */
 const keys4 = $$('.keys4 button'), monX = $('#monX'), fx = monX.getContext('2d'), monO = $('#monO'), frm = document.createElement('canvas'), fr = frm.getContext('2d');
 frm.width = 320; frm.height = 180;
-const SHUTTLE = 6; let tp = 'play', fxOn = false, tpLast = 0, tpPos = 0, whir = 0; // tp: play pause stop rew ff
+const SHUTTLE = 6; let tp = 'play', fxOn = false, tpLast = 0, tpPos = 0; // tp: play pause stop rew ff
 const roll = () => { if (workVis && sel >= 0 && (tp === 'play' || tp === 'ff') && !(lb.classList.contains('on'))) monV.play().catch(() => {}); else monV.pause(); };
 function deck(m) {
   const was = tp; tp = m; keys4.forEach(k => k.setAttribute('aria-pressed', k.dataset.tp === m));
@@ -1152,9 +1151,8 @@ function fxDraw(now) { // tracking error: bands of the picture slip sideways und
   const run = tp !== 'pause'; if (RM && !run) fxOn = false; else requestAnimationFrame(fxDraw); // reduced motion: one still frame of tearing
   if (!workVis || document.hidden) { tpLast = now; return; }
   if (run) {
-    if (now - whir > 260) { whir = now; sfx.whir(tp === 'ff'); }
-    if (tp === 'rew') { if (!monV.seeking && now - tpLast > 60) { tpPos -= Math.min(0.4, (now - tpLast) / 1000) * SHUTTLE; tpLast = now; if (tpPos <= 0) { try { monV.currentTime = 0; } catch (e) {} deck('play'); sfx.key(); return; } monV.currentTime = tpPos; } }
-    else { if (monV.currentTime < tpPos - 0.5) { deck('play'); sfx.key(); return; } tpPos = monV.currentTime; } // ran off the end and wrapped
+    if (tp === 'rew') { if (!monV.seeking && now - tpLast > 60) { tpPos -= Math.min(0.4, (now - tpLast) / 1000) * SHUTTLE; tpLast = now; if (tpPos <= 0) { try { monV.currentTime = 0; } catch (e) {} deck('play'); return; } monV.currentTime = tpPos; } }
+    else { if (monV.currentTime < tpPos - 0.5) { deck('play'); return; } tpPos = monV.currentTime; } // ran off the end and wrapped
   }
   const W = 320, H = 180, vw = monV.videoWidth, vh = monV.videoHeight, t = RM ? 0 : now, dir = tp === 'rew' ? -1 : 1; if (!vw) return; if (RM && run) { fx.clearRect(0, 0, W, H); return; }
   const k = Math.min(W / vw, H / vh); fr.fillStyle = '#0b0c10'; fr.fillRect(0, 0, W, H); fr.drawImage(monV, (W - vw * k) / 2, (H - vh * k) / 2, vw * k, vh * k); fx.clearRect(0, 0, W, H);
@@ -1263,7 +1261,7 @@ items.forEach((it, i) => {
   it.el.addEventListener('keydown', e => { const d = e.key === 'ArrowDown' ? 1 : e.key === 'ArrowUp' ? -1 : 0; if (d) { e.preventDefault(); items[(i + d + items.length) % items.length].el.focus(); } });
 });
 vfd.onclick = e => openFilm(items[sel], e.currentTarget);
-keys4.forEach(k => k.onclick = () => { if (k.getAttribute('aria-disabled') === 'true') return; takeRemote(); sfx.key(); deck(tp === k.dataset.tp || tp === 'stop' && k.dataset.tp === 'pause' ? 'play' : k.dataset.tp); });
+keys4.forEach(k => k.onclick = () => { if (k.getAttribute('aria-disabled') === 'true') return; takeRemote(); if (k.dataset.tp === 'pause' || k.dataset.tp === 'stop') sfx.key(); deck(tp === k.dataset.tp || tp === 'stop' && k.dataset.tp === 'pause' ? 'play' : k.dataset.tp); });
 new IntersectionObserver(es => {
   workVis = es[0].isIntersecting;
   if (!workVis) finish();
@@ -1601,7 +1599,7 @@ document.addEventListener('keydown', e => {
 });
 let lastBlip = 0;
 document.addEventListener('pointerover', e => {
-  if (e.pointerType !== 'mouse') return; const t = e.target.closest('a,button'); if (!t || t.contains(e.relatedTarget) || t.matches('.pad,.tp')) return;
+  if (e.pointerType !== 'mouse') return; const t = e.target.closest('a,button'); if (!t || t.contains(e.relatedTarget) || t.matches('.pad,.tp,[data-tp=rew],[data-tp=ff]')) return;
   const n = performance.now(); if (n - lastBlip > 60) { lastBlip = n; sfx.blip(); }
 });
 document.addEventListener('click', e => { const t = e.target.closest('a:not([data-ch]),.btn:not([data-ch])'); if (t && !t.closest('#gate')) sfx.click(); });
